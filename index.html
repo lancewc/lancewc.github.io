@@ -1,71 +1,1851 @@
 <!DOCTYPE html>
-  <html lang="en">
-  <head>
-      <meta charset="UTF-8">
-      <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <title>Homes by AI</title>
-      <style>
-          * {
-              margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HomesByAI — Design the whole house before you break ground</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#14110F; --ink2:#1D1917; --ink3:#2A2523;
+  --bone:#F7F4EF; --stone:#E6DFD4; --sand:#D8CFC1;
+  --muted:#8A8177; --muted2:#A79E93;
+  --clay:#C2632F; --clay2:#E08B52; --claysoft:#F0D9C8;
+  --sage:#596B5B; --line:rgba(20,17,15,.11); --lineD:rgba(247,244,239,.13);
+  --r:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  background:var(--bone); color:var(--ink);
+  -webkit-font-smoothing:antialiased; line-height:1.55;
+}
+.serif{font-family:'Instrument Serif',Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:-.01em}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+button{cursor:pointer;border:none;background:none}
+a{color:inherit;text-decoration:none}
+img,svg{display:block;max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+
+/* view switch */
+#site{display:block} #app{display:none}
+body[data-view="app"] #site{display:none}
+body[data-view="app"] #app{display:block}
+body[data-view="app"]{background:var(--ink);color:var(--bone)}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:10px;font-weight:560;font-size:14.5px;letter-spacing:-.01em;transition:.18s;white-space:nowrap}
+.btn-p{background:var(--clay);color:#fff}
+.btn-p:hover{background:#AA5527;transform:translateY(-1px)}
+.btn-d{background:var(--ink);color:var(--bone)}
+.btn-d:hover{background:#2A2523}
+.btn-o{border:1px solid var(--line);background:transparent}
+.btn-o:hover{border-color:var(--ink);background:rgba(20,17,15,.03)}
+.btn-sm{padding:8px 14px;font-size:13px;border-radius:8px}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.btn-ghostD{border:1px solid var(--lineD);color:var(--bone)}
+.btn-ghostD:hover{background:rgba(247,244,239,.07)}
+
+/* ---------- nav ---------- */
+nav{position:sticky;top:0;z-index:60;background:rgba(247,244,239,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.navin{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:640;letter-spacing:-.03em;font-size:17px}
+.mark{width:26px;height:26px;border-radius:7px;background:var(--ink);position:relative;overflow:hidden;flex:none}
+.mark:before{content:"";position:absolute;inset:5px 5px auto 5px;height:7px;background:var(--clay);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.mark:after{content:"";position:absolute;left:7px;right:7px;bottom:6px;height:6px;background:var(--bone)}
+.navlinks{display:flex;gap:30px;font-size:14.5px;color:var(--muted)}
+.navlinks a:hover{color:var(--ink)}
+.navcta{display:flex;gap:10px;align-items:center}
+@media(max-width:900px){.navlinks{display:none}}
+
+/* ---------- hero ---------- */
+.hero{padding:82px 0 70px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;top:-260px;right:-180px;width:720px;height:720px;border-radius:50%;
+  background:radial-gradient(circle,rgba(194,99,47,.13),transparent 66%);pointer-events:none}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:560;letter-spacing:.04em;text-transform:uppercase;color:var(--clay);
+  border:1px solid rgba(194,99,47,.28);background:rgba(194,99,47,.07);padding:6px 13px;border-radius:99px;margin-bottom:22px}
+h1.big{font-size:clamp(42px,6vw,72px);line-height:1.02;letter-spacing:-.025em;max-width:14ch}
+h1.big em{font-style:italic;color:var(--clay)}
+.sub{font-size:18.5px;color:#4A443E;max-width:52ch;margin:22px 0 30px}
+.herogrid{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center}
+@media(max-width:960px){.herogrid{grid-template-columns:1fr;gap:38px}}
+.heroctas{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.microtrust{margin-top:20px;font-size:13px;color:var(--muted)}
+
+.stagecard{border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:0 26px 60px -30px rgba(20,17,15,.4);overflow:hidden}
+.stagebar{display:flex;align-items:center;gap:7px;padding:11px 14px;border-bottom:1px solid var(--line);background:#FBF9F6}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--sand)}
+.stagebar span{margin-left:8px;font-size:12px;color:var(--muted)}
+.stagebody{padding:16px;background:#FCFBF9}
+
+/* ---------- sections ---------- */
+section{padding:88px 0}
+.sechead{max-width:62ch;margin-bottom:44px}
+.kicker{font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--clay);margin-bottom:14px}
+h2{font-size:clamp(30px,3.8vw,46px);line-height:1.08;letter-spacing:-.022em}
+.lead{font-size:17px;color:#524B44;margin-top:16px}
+.dark{background:var(--ink);color:var(--bone)}
+.dark h2,.dark .serif{color:var(--bone)} .dark .lead{color:var(--muted2)}
+.dark .kicker{color:var(--clay2)}
+
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.g2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+@media(max-width:880px){.g3,.g2{grid-template-columns:1fr}}
+.card{border:1px solid var(--line);border-radius:var(--r);padding:26px;background:#fff}
+.dark .card{background:var(--ink2);border-color:var(--lineD)}
+.card h3{font-size:18px;letter-spacing:-.015em;margin-bottom:9px}
+.card p{font-size:14.5px;color:#5A534C}
+.dark .card p{color:var(--muted2)}
+.cardnum{font-size:12px;font-weight:600;color:var(--clay);letter-spacing:.06em;margin-bottom:14px}
+
+/* steps */
+.step{display:grid;grid-template-columns:76px 1fr 420px;gap:28px;align-items:center;padding:34px 0;border-top:1px solid var(--lineD)}
+.step:last-child{border-bottom:1px solid var(--lineD)}
+.stepno{font-family:'Instrument Serif',Georgia,serif;font-size:44px;color:var(--clay2);line-height:1}
+.step h3{font-size:23px;letter-spacing:-.02em;margin-bottom:8px}
+.step p{color:var(--muted2);font-size:15px;max-width:46ch}
+.stepvis{border:1px solid var(--lineD);border-radius:12px;background:var(--ink2);padding:14px;overflow:hidden}
+@media(max-width:980px){.step{grid-template-columns:56px 1fr}.stepvis{grid-column:1/-1}}
+
+/* table */
+.tblwrap{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:#FBF9F6;font-weight:600;font-size:12.5px;letter-spacing:.03em;text-transform:uppercase;color:var(--muted)}
+tr:last-child td{border-bottom:none}
+td.y{color:var(--sage);font-weight:600}
+td.n{color:#B9B1A7}
+.hl{background:rgba(194,99,47,.05)}
+
+/* pricing */
+.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:start}
+@media(max-width:900px){.prices{grid-template-columns:1fr}}
+.price{border:1px solid var(--line);border-radius:16px;padding:30px;background:#fff;position:relative}
+.price.feat{border-color:var(--clay);box-shadow:0 22px 50px -28px rgba(194,99,47,.6)}
+.pbadge{position:absolute;top:-11px;left:30px;background:var(--clay);color:#fff;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding:5px 11px;border-radius:99px}
+.pname{font-size:14px;font-weight:600;letter-spacing:.02em}
+.pdesc{font-size:13.5px;color:var(--muted);margin:6px 0 18px;min-height:38px}
+.pamt{font-size:44px;letter-spacing:-.03em;line-height:1}
+.pamt small{font-size:14px;color:var(--muted);letter-spacing:0}
+.plist{list-style:none;margin:22px 0;display:flex;flex-direction:column;gap:11px;font-size:14px}
+.plist li{display:flex;gap:9px;align-items:flex-start;color:#4E4841}
+.tick{color:var(--clay);flex:none;margin-top:2px}
+
+/* faq */
+.faq{border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line);padding:20px 0}
+.faq summary{cursor:pointer;font-weight:560;font-size:16.5px;letter-spacing:-.01em;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";color:var(--clay);font-size:20px;line-height:1}
+.faq details[open] summary:after{content:"–"}
+.faq p{margin-top:12px;color:#5A534C;font-size:14.5px;max-width:75ch}
+
+footer{border-top:1px solid var(--line);padding:44px 0;font-size:13.5px;color:var(--muted)}
+.footin{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+/* =================== APP =================== */
+.appbar{height:58px;border-bottom:1px solid var(--lineD);display:flex;align-items:center;justify-content:space-between;padding:0 18px;position:sticky;top:0;background:rgba(20,17,15,.92);backdrop-filter:blur(12px);z-index:50}
+.appbar .logo{color:var(--bone);font-size:15px}
+.appbar .mark{background:var(--bone)}
+.appbar .mark:after{background:var(--ink)}
+.projchip{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--muted2);border-left:1px solid var(--lineD);margin-left:16px;padding-left:16px}
+.projchip b{color:var(--bone);font-weight:560}
+.credits{display:flex;align-items:center;gap:8px;font-size:12.5px;border:1px solid var(--lineD);padding:6px 12px;border-radius:99px;color:var(--muted2)}
+.credits b{color:var(--clay2)}
+.applayout{display:grid;grid-template-columns:246px 1fr;min-height:calc(100vh - 58px)}
+@media(max-width:900px){.applayout{grid-template-columns:1fr}.side{display:none}}
+.side{border-right:1px solid var(--lineD);padding:22px 14px;position:sticky;top:58px;height:calc(100vh - 58px);overflow:auto}
+.sidelabel{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);padding:0 10px;margin:6px 0 10px}
+.navstep{display:flex;align-items:center;gap:11px;padding:10px;border-radius:9px;font-size:14px;color:var(--muted2);transition:.15s;width:100%;text-align:left}
+.navstep:hover{background:rgba(247,244,239,.05);color:var(--bone)}
+.navstep.on{background:rgba(194,99,47,.15);color:var(--bone)}
+.navstep.on .nsn{background:var(--clay);color:#fff;border-color:var(--clay)}
+.navstep.done .nsn{background:var(--sage);border-color:var(--sage);color:#fff}
+.navstep:disabled{opacity:.38;cursor:not-allowed}
+.nsn{width:22px;height:22px;border-radius:50%;border:1px solid var(--lineD);display:grid;place-items:center;font-size:11px;font-weight:600;flex:none}
+.stage{padding:34px 38px 90px;max-width:1240px}
+@media(max-width:900px){.stage{padding:24px 18px 70px}}
+.stagehead{margin-bottom:26px}
+.stagehead h2{font-size:32px;color:var(--bone)}
+.stagehead p{color:var(--muted2);font-size:15px;margin-top:9px;max-width:70ch}
+
+.panel{border:1px solid var(--lineD);border-radius:var(--r);background:var(--ink2);padding:22px}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:12.5px;font-weight:560;letter-spacing:.02em;color:var(--muted2);margin-bottom:7px}
+.inp{width:100%;background:var(--ink);border:1px solid var(--lineD);border-radius:9px;padding:11px 13px;font-size:14.5px;color:var(--bone);transition:.15s}
+.inp:focus{outline:none;border-color:var(--clay)}
+textarea.inp{min-height:88px;resize:vertical;line-height:1.5}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.row2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(max-width:700px){.row,.row2{grid-template-columns:1fr}}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--lineD);border-radius:99px;padding:7px 14px;font-size:13px;color:var(--muted2);transition:.15s}
+.chip:hover{border-color:var(--muted)}
+.chip.on{background:var(--clay);border-color:var(--clay);color:#fff}
+
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+@media(max-width:1050px){.grid4{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:720px){.grid4,.grid3,.grid2{grid-template-columns:1fr}}
+
+.tile{border:1px solid var(--lineD);border-radius:12px;overflow:hidden;background:var(--ink2);transition:.18s;cursor:pointer;position:relative}
+.tile:hover{border-color:var(--muted);transform:translateY(-2px)}
+.tile.sel{border-color:var(--clay);box-shadow:0 0 0 1px var(--clay)}
+.tilebody{padding:13px 14px}
+.tilebody h4{font-size:14.5px;letter-spacing:-.01em}
+.tilebody .meta{font-size:12.5px;color:var(--muted);margin-top:4px}
+.pill{position:absolute;top:10px;right:10px;background:var(--clay);color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:4px 9px;border-radius:99px}
+.pill.g{background:var(--sage)}
+.pill.d{background:rgba(20,17,15,.7);color:var(--muted2);backdrop-filter:blur(6px)}
+
+.swatches{display:flex;gap:5px;margin-top:9px}
+.sw{width:100%;height:16px;border-radius:4px}
+
+.bar{height:6px;background:rgba(247,244,239,.1);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--clay);border-radius:99px;transition:width .35s}
+.bar.g i{background:var(--sage)}
+.bar.r i{background:#C0453A}
+
+.gen{border:1px dashed var(--lineD);border-radius:12px;padding:28px;text-align:center;color:var(--muted2)}
+.genlog{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:var(--muted);text-align:left;margin-top:16px;max-height:120px;overflow:hidden}
+.genlog div{padding:2px 0;animation:fi .3s ease}
+@keyframes fi{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+.banner{display:flex;gap:14px;align-items:center;border:1px solid rgba(89,107,91,.45);background:rgba(89,107,91,.14);border-radius:11px;padding:14px 16px;font-size:13.5px;color:#CBD8CC;margin-bottom:22px}
+.banner.c{border-color:rgba(194,99,47,.45);background:rgba(194,99,47,.12);color:#F0CDB4}
+
+.roomrow{display:flex;align-items:center;gap:12px;padding:11px 13px;border:1px solid var(--lineD);border-radius:10px;margin-bottom:8px;font-size:14px;transition:.15s;cursor:pointer;width:100%;text-align:left;background:transparent;color:var(--bone)}
+.roomrow:hover{border-color:var(--muted)}
+.roomrow.on{border-color:var(--clay);background:rgba(194,99,47,.1)}
+.rstat{margin-left:auto;font-size:11.5px;padding:3px 9px;border-radius:99px;border:1px solid var(--lineD);color:var(--muted)}
+.rstat.rdy{border-color:rgba(89,107,91,.6);color:#9DBBA0}
+.rstat.gen{border-color:var(--clay);color:var(--clay2)}
+
+.room-hot{fill:transparent;cursor:pointer;transition:.15s}
+.room-hot:hover{fill:rgba(194,99,47,.22)}
+.room-hot.ready{fill:rgba(89,107,91,.14)}
+.room-hot.act{fill:rgba(194,99,47,.3)}
+
+.seltbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.seltbl th,.seltbl td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--lineD)}
+.seltbl th{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.seltbl td.num{text-align:right;font-variant-numeric:tabular-nums}
+.upg{font-size:11.5px;border:1px solid var(--lineD);border-radius:99px;padding:3px 9px;color:var(--muted2);transition:.15s}
+.upg:hover{border-color:var(--clay);color:var(--clay2)}
+.upg.on{background:var(--clay);border-color:var(--clay);color:#fff}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:200;display:none;place-items:center;padding:20px;background:rgba(10,8,7,.72);backdrop-filter:blur(6px)}
+.modal.open{display:grid}
+.mbox{background:var(--bone);color:var(--ink);border-radius:18px;max-width:940px;width:100%;padding:38px;max-height:90vh;overflow:auto;position:relative}
+.mclose{position:absolute;top:16px;right:18px;font-size:22px;color:var(--muted);line-height:1}
+.mini{font-size:13px;color:var(--muted);text-align:center;margin-top:20px}
+.hide{display:none !important}
+.tag{display:inline-block;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);border:1px solid var(--lineD);padding:3px 8px;border-radius:5px;margin-right:6px}
+.kv{display:flex;justify-content:space-between;font-size:13.5px;padding:7px 0;border-bottom:1px solid var(--lineD)}
+.kv:last-child{border:none}
+.kv span{color:var(--muted)}
+</style>
+</head>
+<body data-view="site">
+
+<!-- ============ MARKETING ============ -->
+<div id="site">
+<nav>
+  <div class="wrap navin">
+    <div class="logo"><div class="mark"></div>HomesByAI</div>
+    <div class="navlinks">
+      <a href="#how">How it works</a>
+      <a href="#diff">Why it's different</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <div class="navcta">
+      <button class="btn btn-o btn-sm" onclick="openApp()">Sign in</button>
+      <button class="btn btn-p btn-sm" onclick="openApp()">Start a project</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap herogrid">
+    <div>
+      <div class="eyebrow">For custom builders &amp; design-build firms</div>
+      <h1 class="big serif">Design the <em>whole house</em> before you break ground.</h1>
+      <p class="sub">Your client describes the home they want. HomesByAI generates the elevation, the floor plan, and then — once the plan is locked — every single room inside it, in one consistent design language.</p>
+      <div class="heroctas">
+        <button class="btn btn-p" onclick="openApp()">Open the live demo →</button>
+        <button class="btn btn-o" onclick="document.getElementById('how').scrollIntoView()">See how it works</button>
+      </div>
+      <p class="microtrust">No card required · 3 free generations · Client seats always free</p>
+    </div>
+    <div class="stagecard">
+      <div class="stagebar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span>homesbyai.com / projects / the-kingsley</span></div>
+      <div class="stagebody" id="heroVis"></div>
+    </div>
+  </div>
+</header>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sechead">
+      <div class="kicker">The problem</div>
+      <h2 class="serif">Every custom build burns three weeks in the same place.</h2>
+      <p class="lead">It isn't the framing or the permits. It's the gap between what a client pictures in their head and what ends up on the plan set — and the eight revision cycles it takes to close it.</p>
+    </div>
+    <div class="g3">
+      <div class="card"><div class="cardnum">01</div><h3>Clients can't read plans</h3><p>A homeowner looks at a black-and-white floor plan and nods. Six weeks later, at drywall, they say "I thought the island was bigger." That change order is on you.</p></div>
+      <div class="card"><div class="cardnum">02</div><h3>Renderings cost real money</h3><p>$800–$3,500 and 5–10 days per concept from a 3D artist. So you show one option, not eight. The client picks from a menu of one and never feels ownership.</p></div>
+      <div class="card"><div class="cardnum">03</div><h3>Selections happen too late</h3><p>Finishes get chosen room-by-room, months apart, by a client with no visual reference. The house ends up looking like five different houses stitched together.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="dark" id="how">
+  <div class="wrap">
+    <div class="sechead">
+      <div class="kicker">How it works</div>
+      <h2 class="serif">Brief to buildable concept in an afternoon.</h2>
+      <p class="lead">Five steps. Your client sits next to you for the first two and watches their house appear.</p>
+    </div>
+
+    <div class="step">
+      <div class="stepno">01</div>
+      <div><h3>Capture the brief</h3><p>Square footage, bed and bath count, lot orientation, budget band, and the messy human stuff — "we host 20 people at Thanksgiving," "my wife wants a real mudroom."</p></div>
+      <div class="stepvis" id="v1"></div>
+    </div>
+    <div class="step">
+      <div class="stepno">02</div>
+      <div><h3>Lock the Style DNA</h3><p>Your client rates a deck of exteriors and interiors. In ninety seconds you have a taste profile — the palette, the materials, the roof pitch, the trim weight — that governs everything generated afterward.</p></div>
+      <div class="stepvis" id="v2"></div>
+    </div>
+    <div class="step">
+      <div class="stepno">03</div>
+      <div><h3>Generate elevations</h3><p>Four exteriors that fit the brief and the DNA. Refine with plain language — "steeper gable," "drop the shutters," "more glass on the south face." Pick one.</p></div>
+      <div class="stepvis" id="v3"></div>
+    </div>
+    <div class="step">
+      <div class="stepno">04</div>
+      <div><h3>Generate and lock the floor plan</h3><p>Real plans with real adjacencies, sized to the target square footage. Compare circulation, storage, and sightlines side by side. Then lock one — and everything downstream inherits it.</p></div>
+      <div class="stepvis" id="v4"></div>
+    </div>
+    <div class="step">
+      <div class="stepno">05</div>
+      <div><h3>Generate the rest of the house</h3><p>One click renders every room in the locked plan. The kitchen knows how big it is. The great room knows what it can see. The whole house shares one material palette because it was generated from one source of truth.</p></div>
+      <div class="stepvis" id="v5"></div>
+    </div>
+
+    <div style="text-align:center;margin-top:44px">
+      <button class="btn btn-p" onclick="openApp()">Try all five steps →</button>
+    </div>
+  </div>
+</section>
+
+<section id="diff">
+  <div class="wrap">
+    <div class="sechead">
+      <div class="kicker">Why it's different</div>
+      <h2 class="serif">Everyone else generates pictures. We generate a house.</h2>
+      <p class="lead">The existing tools are photo filters. You upload one room, you get one prettier room, and nothing connects to anything else. That's fine for a listing photo. It's useless for building.</p>
+    </div>
+    <div class="tblwrap">
+      <table>
+        <thead><tr><th style="width:34%">Capability</th><th>Room-photo AI tools</th><th>CAD &amp; 3D suites</th><th class="hl">HomesByAI</th></tr></thead>
+        <tbody>
+          <tr><td>Restyle a single room from a photo</td><td class="y">Yes</td><td class="n">Manual</td><td class="hl y">Yes</td></tr>
+          <tr><td>Generate exterior elevations</td><td class="n">Partial</td><td class="n">Manual</td><td class="hl y">Yes</td></tr>
+          <tr><td>Generate an original floor plan</td><td class="n">No</td><td class="n">Manual</td><td class="hl y">Yes</td></tr>
+          <tr><td>Every room inherits one locked plan</td><td class="n">No</td><td class="n">No</td><td class="hl y">Yes</td></tr>
+          <tr><td>Consistent materials house-wide</td><td class="n">No</td><td class="n">Manual</td><td class="hl y">Yes</td></tr>
+          <tr><td>Selections schedule with live budget</td><td class="n">No</td><td class="n">No</td><td class="hl y">Yes</td></tr>
+          <tr><td>Client approval portal</td><td class="n">No</td><td class="n">No</td><td class="hl y">Yes</td></tr>
+          <tr><td>Usable without CAD training</td><td class="y">Yes</td><td class="n">No</td><td class="hl y">Yes</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="g2" style="margin-top:22px">
+      <div class="card"><h3>The lock is the moat</h3><p>Once a plan is locked it becomes structured data — room boundaries, square footage, adjacency, window walls, sightlines. Every render after that is conditioned on it. That's why our kitchen is actually the size of your kitchen.</p></div>
+      <div class="card"><h3>Built for the handoff</h3><p>Concepts export as a client-ready package and a spec sheet your architect and estimator can price from. We're the fast front end of the design process, not a replacement for stamped drawings.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="dark" id="pricing">
+  <div class="wrap">
+    <div class="sechead" style="text-align:center;margin-left:auto;margin-right:auto">
+      <div class="kicker">Pricing</div>
+      <h2 class="serif">Priced against one rendering invoice.</h2>
+      <p class="lead">A single exterior rendering runs $800–$3,500. The Builder plan costs less than that per month and produces an entire house.</p>
+    </div>
+    <div class="prices">
+      <div class="price">
+        <div class="pname">STUDIO</div>
+        <p class="pdesc">Solo builders and remodelers running a few projects a year.</p>
+        <div class="pamt">$99<small>/mo</small></div>
+        <ul class="plist">
+          <li><span class="tick">✓</span>3 active projects</li>
+          <li><span class="tick">✓</span>150 generations / month</li>
+          <li><span class="tick">✓</span>Exteriors, plans, full house</li>
+          <li><span class="tick">✓</span>Unlimited free client seats</li>
+          <li><span class="tick">✓</span>PDF concept export</li>
+        </ul>
+        <button class="btn btn-ghostD" style="width:100%;justify-content:center" onclick="openApp()">Start free</button>
+      </div>
+      <div class="price feat">
+        <div class="pbadge">Most popular</div>
+        <div class="pname">BUILDER</div>
+        <p class="pdesc">Custom builders and design-build firms with a real pipeline.</p>
+        <div class="pamt">$299<small>/mo</small></div>
+        <ul class="plist">
+          <li><span class="tick">✓</span>Unlimited projects</li>
+          <li><span class="tick">✓</span>750 generations / month</li>
+          <li><span class="tick">✓</span>Selections schedule + live budget</li>
+          <li><span class="tick">✓</span>Branded client portal</li>
+          <li><span class="tick">✓</span>Vendor &amp; SKU catalog mapping</li>
+          <li><span class="tick">✓</span>5 team seats</li>
+        </ul>
+        <button class="btn btn-p" style="width:100%;justify-content:center" onclick="openApp()">Start free trial</button>
+      </div>
+      <div class="price">
+        <div class="pname">FIRM</div>
+        <p class="pdesc">Production builders and multi-office architecture practices.</p>
+        <div class="pamt">$799<small>/mo</small></div>
+        <ul class="plist">
+          <li><span class="tick">✓</span>Everything in Builder</li>
+          <li><span class="tick">✓</span>Unlimited generations</li>
+          <li><span class="tick">✓</span>Plan library trained on your catalog</li>
+          <li><span class="tick">✓</span>API + Buildertrend / Procore sync</li>
+          <li><span class="tick">✓</span>Unlimited seats, SSO</li>
+        </ul>
+        <button class="btn btn-ghostD" style="width:100%;justify-content:center" onclick="openApp()">Talk to us</button>
+      </div>
+    </div>
+    <p class="mini" style="color:var(--muted)">Homeowners never pay. Client seats are free forever on every plan — that's how projects spread.</p>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap" style="max-width:860px">
+    <div class="sechead"><div class="kicker">FAQ</div><h2 class="serif">The honest answers.</h2></div>
+    <div class="faq">
+      <details open><summary>Are these construction documents?</summary><p>No, and we won't pretend otherwise. HomesByAI produces concept-grade plans and renders for the design and sales phase. Your architect or drafter still produces the stamped set. What we remove is the eight weeks of back-and-forth that happens before they ever start.</p></details>
+      <details><summary>How accurate are the floor plans?</summary><p>Plans are generated against your target square footage, bed and bath count, and standard residential adjacency rules — kitchen adjacent to dining and mudroom, primary suite zoned away from secondary bedrooms, plumbing walls stacked. They're dimensionally sane and directly editable. They are not structurally engineered.</p></details>
+      <details><summary>What stops the renders from looking like five different houses?</summary><p>The Style DNA profile and the locked plan. Every room generation is conditioned on the same palette, material set, trim profile, and ceiling height, plus the actual dimensions of that room from the plan. That's the whole reason the lock step exists.</p></details>
+      <details><summary>Can I use my own product catalog?</summary><p>On Builder and Firm, yes. Map your real SKUs, vendors, and pricing so the selections schedule outputs numbers your estimator already trusts instead of generic allowances.</p></details>
+      <details><summary>Who owns the output?</summary><p>You do. Full commercial rights to everything generated in your account, including client-facing use.</p></details>
+      <details><summary>What does the client actually see?</summary><p>A clean portal with the exterior, the plan, and every room. They approve or comment room by room. You see exactly what's still open. No more "did you get my email about the vanity."</p></details>
+    </div>
+    <div style="text-align:center;margin-top:44px">
+      <h2 class="serif" style="margin-bottom:18px">Stop selling from a floor plan.</h2>
+      <button class="btn btn-p" onclick="openApp()">Open the live demo →</button>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap footin">
+  <div class="logo" style="font-size:15px"><div class="mark"></div>HomesByAI</div>
+  <div>Concept-grade design tooling for builders. Not a substitute for stamped construction documents.</div>
+  <div>© 2026 HomesByAI</div>
+</div></footer>
+</div>
+
+<!-- ============ APP ============ -->
+<div id="app">
+  <div class="appbar">
+    <div style="display:flex;align-items:center">
+      <div class="logo"><div class="mark"></div>HomesByAI</div>
+      <div class="projchip"><b id="pName">Untitled project</b><span id="pClient"></span></div>
+    </div>
+    <div style="display:flex;gap:12px;align-items:center">
+      <div class="credits">Free plan · <b id="credN">3</b> generations left</div>
+      <button class="btn btn-p btn-sm" onclick="paywall('upgrade')">Upgrade</button>
+      <button class="btn btn-ghostD btn-sm" onclick="closeApp()">Exit demo</button>
+    </div>
+  </div>
+  <div class="applayout">
+    <aside class="side">
+      <div class="sidelabel">Project</div>
+      <div id="navSteps"></div>
+      <div class="sidelabel" style="margin-top:26px">Style DNA</div>
+      <div id="dnaMini" style="padding:0 10px;font-size:12.5px;color:var(--muted)">Not established yet</div>
+    </aside>
+    <main class="stage" id="stage"></main>
+  </div>
+</div>
+
+<!-- paywall -->
+<div class="modal" id="modal"><div class="mbox">
+  <button class="mclose" onclick="closeModal()">×</button>
+  <div id="modalBody"></div>
+</div></div>
+
+<script>
+/* ============================================================
+   HomesByAI — interactive prototype
+   Generation is SIMULATED. See generate() for the single place
+   a real image-model API call would be wired in server-side.
+   ============================================================ */
+
+/* ---------- palettes / style system ---------- */
+const STYLES = {
+  farmhouse:{name:'Modern Farmhouse', pal:['#F2EFE9','#2B2E2B','#B08968','#8A9A8B','#D9CFC0'], mats:['Board & batten','Standing seam metal','White oak','Honed quartz','Matte black hardware'], roof:'steep-gable'},
+  transitional:{name:'Transitional', pal:['#EFEAE2','#3A3733','#9C8264','#7E8B93','#CBBFAE'], mats:['Painted brick','Architectural shingle','Rift oak','Marble-look quartz','Aged brass'], roof:'hip'},
+  contemporary:{name:'Contemporary', pal:['#E9E7E4','#1B1D1F','#7C7671','#4A5A5E','#C4B8AC'], mats:['Smooth stucco','Flat parapet','Walnut slab','Terrazzo','Blackened steel'], roof:'flat'},
+  craftsman:{name:'Craftsman', pal:['#EDE6D9','#33302A','#8C6239','#6B7355','#C9B896'], mats:['Cedar shake','Exposed rafter tails','Quartersawn oak','Soapstone','Oil-rubbed bronze'], roof:'low-gable'},
+  coastal:{name:'Coastal', pal:['#F4F2ED','#2E3A40','#9AB0BC','#D6C7A8','#E3DDD2'], mats:['Shiplap','Cedar shingle','Bleached oak','Quartzite','Polished nickel'], roof:'gable'},
+  mediterranean:{name:'Mediterranean', pal:['#F0E7D8','#3B3128','#B5794A','#7D8471','#DCC9A8'], mats:['Hand-troweled stucco','Clay barrel tile','Rustic oak','Limestone','Antique bronze'], roof:'clay-hip'}
+};
+const STYLE_KEYS = Object.keys(STYLES);
+
+/* ---------- state ---------- */
+const S = {
+  step:'brief', credits:3, paid:null,
+  brief:{name:'The Kingsley', client:'Marcus & Elena Reyes', sqft:2500, beds:4, baths:2.5, stories:1, budget:780000, lot:'0.42 ac, south-facing rear', wants:['Open great room','Real mudroom','Butler pantry','Covered porch'], notes:'We host 20+ people at Thanksgiving. Wife wants a proper mudroom off the garage. Want it to feel warm, not cold-modern.'},
+  dna:{votes:{}, scored:false, primary:null, mix:[]},
+  exteriors:[], exteriorPick:null,
+  plans:[], locked:null,
+  rooms:[], activeRoom:null,
+  upgrades:{}
+};
+const STEPS=[
+  {id:'brief',   label:'Project brief',  n:1},
+  {id:'dna',     label:'Style DNA',      n:2},
+  {id:'exterior',label:'Exteriors',      n:3},
+  {id:'plan',    label:'Floor plans',    n:4},
+  {id:'house',   label:'The house',      n:5},
+  {id:'sel',     label:'Selections',     n:6},
+  {id:'share',   label:'Client portal',  n:7}
+];
+const unlocked = id => ({
+  brief:true, dna:true,
+  exterior:S.dna.scored,
+  plan:S.exteriorPick!==null,
+  house:!!S.locked,
+  sel:S.rooms.some(r=>r.ready),
+  share:S.rooms.some(r=>r.ready)
+})[id];
+
+/* ---------- tiny helpers ---------- */
+const $=s=>document.querySelector(s);
+const el=(h)=>{const d=document.createElement('div');d.innerHTML=h.trim();return d.firstElementChild};
+const money=n=>'$'+Math.round(n).toLocaleString();
+const rnd=(seed)=>{let x=Math.sin(seed*9301+49297)*233280;return x-Math.floor(x)};
+const pick=(arr,seed)=>arr[Math.floor(rnd(seed)*arr.length)];
+
+/* ============================================================
+   PROCEDURAL ART  — elevations, floor plans, interiors
+   ============================================================ */
+/* ============================================================
+   FRONT ELEVATION — drawn in feet at 1/4" = 1'-0" conventions.
+   Real plate heights, real pitches, real window sizes.
+   ============================================================ */
+const ELEV={
+  farmhouse:    {pitch:9, plate:10, sid:'batten', skirt:'brick', porch:1, post:'square', win:'dh',  gWide:16},
+  transitional: {pitch:8, plate:10, sid:'lap',    skirt:'brick', porch:1, post:'taper',  win:'dh',  gWide:16},
+  contemporary: {pitch:0, plate:12, sid:'stucco', skirt:'none',  porch:0, post:'square', win:'wide',gWide:18},
+  craftsman:    {pitch:7, plate:9,  sid:'shake',  skirt:'stone', porch:1, post:'taper',  win:'grid',gWide:16},
+  coastal:      {pitch:10,plate:10, sid:'lap',    skirt:'none',  porch:1, post:'square', win:'dh',  gWide:16},
+  mediterranean:{pitch:5, plate:11, sid:'stucco', skirt:'none',  porch:1, post:'arch',   win:'arch',gWide:16}
+};
+function elevationSVG(styleKey, seed, w=520, h=300){
+  const st=STYLES[styleKey]||STYLES.farmhouse, E=ELEV[styleKey]||ELEV.farmhouse;
+  const P=st.pal, body=P[4], dark=P[1], accent=P[2], trim='#FFFFFF', sky='#EDEAE4';
+  const detail = w>=380;
+  const HW=44, GW=20, GAP=1, TOTW=HW+GAP+GW;          // feet
+  const s=13, M=detail?40:16, GRD=detail?30:14;
+  const A=26, B=HW-A;
+  const ridgeB=E.plate + (E.pitch? (B/2)*(E.pitch/12) : 1.2);
+  const ridgeA=E.plate + (E.pitch? 4.6 : 1.2);
+  const gPlate=E.plate-1, gRidge=gPlate + (E.pitch? (GW/2)*(E.pitch/12) : 1);
+  const ridgeH=Math.max(ridgeA,ridgeB,gRidge);
+  const VW=TOTW*s+M*2, VH=(ridgeH+3)*s+M+GRD;
+  const X=f=>M+f*s, Y=f=>VH-GRD-f*s, L=f=>f*s;        // y measured up from grade
+  const R=(a,b,c,d,fill,op=1,strk='none',sw=0)=>`<rect x="${X(a)}" y="${Y(b+d)}" width="${L(c)}" height="${L(d)}" fill="${fill}" opacity="${op}"${sw?` stroke="${strk}" stroke-width="${sw}"`:''}/>`;
+  let g=`<rect width="${VW}" height="${VH}" fill="${sky}"/>`;
+
+  /* composed massing: left eave-front wing + right entry gable + garage */
+  g+=R(0,0,A,E.plate,body);                                   // left wing body
+  if(E.pitch) g+=`<path d="M${X(-1.3)},${Y(E.plate)} L${X(3.5)},${Y(ridgeA)} L${X(A-2)},${Y(ridgeA)} L${X(A+0.4)},${Y(E.plate)} Z" fill="${dark}"/>`;
+  else g+=R(-1.2,E.plate,A+1.6,1.2,dark);
+  g+=R(A,0,B,E.plate,body);                                   // entry gable body
+  if(E.pitch) g+=`<path d="M${X(A-1.5)},${Y(E.plate)} L${X(A+B/2)},${Y(ridgeB)} L${X(A+B+1.5)},${Y(E.plate)} Z" fill="${dark}"/>`;
+  else g+=R(A-1.2,E.plate,B+2.4,1.2,dark);
+  g+=R(HW+GAP,0,GW,gPlate,body);                              // garage wing
+  if(E.pitch) g+=`<path d="M${X(HW+GAP-1.4)},${Y(gPlate)} L${X(HW+GAP+GW/2)},${Y(gRidge)} L${X(HW+GAP+GW+1.4)},${Y(gPlate)} Z" fill="${dark}"/>`;
+  else g+=R(HW+GAP-1,gPlate,GW+2,1.1,dark);
+
+  /* siding texture */
+  const sid=(a,b,ww,hh)=>{let o='';
+    if(E.sid==='batten') for(let i=1;i<ww/1.34;i++) o+=`<line x1="${X(a+i*1.34)}" y1="${Y(b)}" x2="${X(a+i*1.34)}" y2="${Y(b+hh)}" stroke="${dark}" stroke-opacity=".17" stroke-width="1.1"/>`;
+    if(E.sid==='lap')    for(let i=1;i<hh/0.72;i++) o+=`<line x1="${X(a)}" y1="${Y(b+i*.72)}" x2="${X(a+ww)}" y2="${Y(b+i*.72)}" stroke="${dark}" stroke-opacity=".13" stroke-width="1"/>`;
+    if(E.sid==='shake')  for(let i=1;i<hh/1.1;i++){o+=`<line x1="${X(a)}" y1="${Y(b+i*1.1)}" x2="${X(a+ww)}" y2="${Y(b+i*1.1)}" stroke="${dark}" stroke-opacity=".15" stroke-width="1"/>`;
+      for(let j=0;j<ww/1.5;j++) o+=`<line x1="${X(a+j*1.5+(i%2?.75:0))}" y1="${Y(b+i*1.1)}" x2="${X(a+j*1.5+(i%2?.75:0))}" y2="${Y(b+(i-1)*1.1)}" stroke="${dark}" stroke-opacity=".08" stroke-width=".8"/>`}
+    return o};
+  g+=sid(0,0,A,E.plate)+sid(A,0,B,E.plate)+sid(HW+GAP,0,GW,gPlate);
+  if(E.skirt!=='none'){
+    g+=R(0,0,HW,2.4,accent,.55)+R(HW+GAP,0,GW,2.4,accent,.55);
+    for(let i=1;i<4;i++) g+=`<line x1="${X(0)}" y1="${Y(i*.6)}" x2="${X(HW)}" y2="${Y(i*.6)}" stroke="${dark}" stroke-opacity=".16" stroke-width=".9"/>`;
+  }
+
+  /* windows */
+  const win=(cx,sill,ww,hh)=>{
+    let o=R(cx-ww/2,sill,ww,hh,'#D9E3E8',1,dark,1.2);
+    o+=`<rect x="${X(cx-ww/2)}" y="${Y(sill+hh)}" width="${L(ww)}" height="${L(hh)}" fill="none" stroke="${trim}" stroke-width="3.4"/>`;
+    o+=`<line x1="${X(cx-ww/2)}" y1="${Y(sill+hh/2)}" x2="${X(cx+ww/2)}" y2="${Y(sill+hh/2)}" stroke="${trim}" stroke-width="2.4"/>`;
+    if(E.win==='grid'){for(let i=1;i<3;i++) o+=`<line x1="${X(cx-ww/2+i*ww/3)}" y1="${Y(sill+hh/2)}" x2="${X(cx-ww/2+i*ww/3)}" y2="${Y(sill+hh)}" stroke="${trim}" stroke-width="1.6"/>`}
+    o+=R(cx-ww/2-.3,sill-.35,ww+.6,.35,trim);           // sill
+    return o};
+  const wsill=3.2, wh=E.win==='wide'?6:5, ww=E.win==='wide'?7:3.2;
+  const dcx=A+B/2;
+  const bays=E.win==='wide'?[6,14,21,dcx]:[5,13,21,dcx-6.2,dcx+6.2];
+  bays.forEach(b=>{ g+=win(b,wsill,ww,wh); });
+  if(E.pitch) g+=win(dcx,E.plate+2.2,2.6,2.6);           // gable window
+
+  /* entry + porch */
+  g+=R(dcx-1.5,0,3,7,accent)+`<circle cx="${X(dcx+1.1)}" cy="${Y(3.6)}" r="1.7" fill="${trim}"/>`;
+  g+=R(dcx-3.4,0,1.5,7.4,'#D9E3E8',1,dark,1)+R(dcx+1.9,0,1.5,7.4,'#D9E3E8',1,dark,1);
+  if(E.porch){
+    const ph=E.plate-1.6, px0=1.2, px1=A-1.2;
+    g+=`<path d="M${X(px0-1)},${Y(ph)} L${X(px1+1)},${Y(ph)} L${X(px1+1)},${Y(ph-0.9)} L${X(px0-1)},${Y(ph-0.5)} Z" fill="${dark}" opacity=".85"/>`;
+    g+=R(px0-1,ph,px1-px0+2,.85,trim);
+    const n=4;
+    for(let i=0;i<n;i++){ const pxx=[1.2,9,17,24.8][i];
+      g+= E.post==='taper'
+        ? `<path d="M${X(pxx-.8)},${Y(0)} L${X(pxx-.8)},${Y(2.2)} L${X(pxx-.45)},${Y(ph)} L${X(pxx+.45)},${Y(ph)} L${X(pxx+.8)},${Y(2.2)} L${X(pxx+.8)},${Y(0)} Z" fill="${trim}"/>`
+        : R(pxx-.45,0,.9,ph,trim); }
+    g+=R(px0-1.6,0,px1-px0+3.2,.55,accent,.5);
+  }
+  /* garage door */
+  const gcx=HW+GAP+GW/2, gd=E.gWide, gdh=7.5;
+  g+=R(gcx-gd/2,0,gd,gdh,trim)+R(gcx-gd/2,0,gd,gdh,'none',1,dark,1.2);
+  for(let i=1;i<5;i++) g+=`<line x1="${X(gcx-gd/2)}" y1="${Y(i*gdh/5)}" x2="${X(gcx+gd/2)}" y2="${Y(i*gdh/5)}" stroke="${dark}" stroke-opacity=".28" stroke-width="1"/>`;
+  for(let i=1;i<4;i++) g+=`<line x1="${X(gcx-gd/2+i*gd/4)}" y1="${Y(gdh*.6)}" x2="${X(gcx-gd/2+i*gd/4)}" y2="${Y(gdh)}" stroke="${dark}" stroke-opacity=".2" stroke-width=".9"/>`;
+
+  /* grade + planting */
+  g+=`<line x1="0" y1="${Y(0)}" x2="${VW}" y2="${Y(0)}" stroke="${INK}" stroke-width="2.6"/>`;
+  g+=`<rect x="0" y="${Y(0)}" width="${VW}" height="${GRD}" fill="${P[3]}" opacity=".22"/>`;
+  for(let i=0;i<VW;i+=7) g+=`<line x1="${i}" y1="${Y(0)}" x2="${i-5}" y2="${Y(0)+6}" stroke="${INK}" stroke-opacity=".28" stroke-width=".8"/>`;
+  [3,HW-3,HW+GAP+GW-2].forEach((px,i)=>{
+    g+=`<ellipse cx="${X(px)}" cy="${Y(0)}" rx="${L(2.6)}" ry="${L(1.5)}" fill="${P[3]}" opacity=".5"/>`;});
+
+  /* annotation */
+  let ann='';
+  if(detail){
+    const dx=X(TOTW)+18;
+    ann=`<line x1="${dx}" y1="${Y(0)}" x2="${dx}" y2="${Y(ridgeH)}" stroke="#6E675F" stroke-width="1"/>
+      <line x1="${dx-4}" y1="${Y(0)}" x2="${dx+4}" y2="${Y(0)}" stroke="#6E675F" stroke-width="1"/>
+      <line x1="${dx-4}" y1="${Y(ridgeH)}" x2="${dx+4}" y2="${Y(ridgeH)}" stroke="#6E675F" stroke-width="1"/>
+      <rect x="${dx-9}" y="${Y(ridgeH/2)-26}" width="18" height="52" fill="${sky}"/>
+      <text x="${dx}" y="${Y(ridgeH/2)}" text-anchor="middle" font-size="9.5" font-family="Inter,sans-serif" fill="#4A443E"
+        transform="rotate(90 ${dx} ${Y(ridgeH/2)})">${ftIn(ridgeH)} TO RIDGE</text>
+      <text x="${M}" y="20" font-size="11" font-weight="650" font-family="Inter,sans-serif" fill="${INK}">FRONT ELEVATION</text>
+      <text x="${M}" y="32" font-size="8.5" font-family="Inter,sans-serif" fill="#6E675F">${esc(st.name.toUpperCase())} · ${E.pitch?E.pitch+':12 PITCH':'FLAT / PARAPET'} · ${esc(st.mats[0].toUpperCase())} · SCALE 1/4" = 1'-0"</text>`;
+    if(E.pitch) ann+=`<g transform="translate(${X(A+B/2+5)},${Y(ridgeB-1.2)})">
+      <path d="M0,0 L26,0 L26,${-26*E.pitch/12} Z" fill="none" stroke="#6E675F" stroke-width="1"/>
+      <text x="12" y="9" font-size="7.5" font-family="Inter,sans-serif" fill="#6E675F">12</text>
+      <text x="29" y="${-13*E.pitch/12+3}" font-size="7.5" font-family="Inter,sans-serif" fill="#6E675F">${E.pitch}</text></g>`;
+  }
+  return `<svg viewBox="0 0 ${VW} ${VH}" width="100%" style="background:${sky};border-radius:6px">${g}${ann}</svg>`;
+}
+function _unusedElevation(styleKey, seed, w=520, h=300){
+  const st=STYLES[styleKey], p=st.pal;
+  const sky=p[0], body=p[4], dark=p[1], accent=p[2], trim='#FFFFFF';
+  const roof=st.roof;
+  const gy = h-58;                       // ground line
+  const bw = 300+Math.floor(rnd(seed)*60);
+  const bx = (w-bw)/2 - 20;
+  const bh = 118+Math.floor(rnd(seed+3)*22);
+  const by = gy-bh;
+  let roofPath='';
+  const peak = roof==='flat'?0 : roof==='low-gable'?38 : roof==='steep-gable'?76 : 56;
+  if(roof==='flat'){
+    roofPath=`<rect x="${bx-10}" y="${by-16}" width="${bw+20}" height="16" fill="${dark}"/>`;
+  }else if(roof==='hip'||roof==='clay-hip'){
+    roofPath=`<path d="M${bx-14},${by} L${bx+bw*0.3},${by-peak} L${bx+bw*0.7},${by-peak} L${bx+bw+14},${by} Z" fill="${dark}"/>`;
+  }else{
+    roofPath=`<path d="M${bx-16},${by} L${bx+bw/2},${by-peak} L${bx+bw+16},${by} Z" fill="${dark}"/>`;
+  }
+  // material texture
+  let tex='';
+  if(styleKey==='farmhouse'||styleKey==='coastal'){
+    for(let i=1;i<14;i++) tex+=`<line x1="${bx+i*(bw/14)}" y1="${by}" x2="${bx+i*(bw/14)}" y2="${gy}" stroke="${dark}" stroke-opacity=".16" stroke-width="1.5"/>`;
+  } else if(styleKey==='craftsman'||styleKey==='transitional'){
+    for(let i=1;i<9;i++) tex+=`<line x1="${bx}" y1="${by+i*(bh/9)}" x2="${bx+bw}" y2="${by+i*(bh/9)}" stroke="${dark}" stroke-opacity=".12" stroke-width="1.5"/>`;
+  }
+  // windows
+  const cols=4+Math.floor(rnd(seed+7)*2);
+  let win='';
+  const wW = styleKey==='contemporary'? 46 : 30, wH = styleKey==='contemporary'? 66:52;
+  const midCol = cols%2 ? (cols-1)/2 : -1;   // leave the centre bay for the entry
+  for(let i=0;i<cols;i++){
+    if(i===midCol) continue;
+    const x = bx+26+i*((bw-56)/(cols-1))-wW/2;
+    win+=`<rect x="${x}" y="${by+26}" width="${wW}" height="${wH}" fill="${dark}" opacity=".82" rx="1"/>
+          <rect x="${x}" y="${by+26}" width="${wW}" height="${wH}" fill="none" stroke="${trim}" stroke-width="3" rx="1"/>`;
+  }
+  // door + garage wing
+  const dx=bx+bw/2-19;
+  const gwW=112, gwX=bx+bw+8, gwH=88;
+  const gable2 = roof==='flat'?0:34;
+  return `<svg viewBox="0 0 ${w} ${h}" width="100%" style="border-radius:8px;background:${sky}">
+    <defs><linearGradient id="sk${seed}" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="${sky}"/><stop offset="1" stop-color="${p[4]}" stop-opacity=".55"/></linearGradient></defs>
+    <rect width="${w}" height="${h}" fill="url(#sk${seed})"/>
+    <!-- garage wing -->
+    ${gable2?`<path d="M${gwX-10},${gy-gwH} L${gwX+gwW/2},${gy-gwH-gable2} L${gwX+gwW+10},${gy-gwH} Z" fill="${dark}" opacity=".9"/>`
+            :`<rect x="${gwX-8}" y="${gy-gwH-12}" width="${gwW+16}" height="12" fill="${dark}"/>`}
+    <rect x="${gwX}" y="${gy-gwH}" width="${gwW}" height="${gwH}" fill="${body}"/>
+    <rect x="${gwX+14}" y="${gy-gwH+22}" width="${gwW-28}" height="${gwH-30}" fill="${dark}" opacity=".22" rx="2"/>
+    ${[1,2,3].map(i=>`<line x1="${gwX+14}" y1="${gy-gwH+22+i*((gwH-30)/4)}" x2="${gwX+gwW-14}" y2="${gy-gwH+22+i*((gwH-30)/4)}" stroke="${dark}" stroke-opacity=".3" stroke-width="1.5"/>`).join('')}
+    <!-- main mass -->
+    <rect x="${bx}" y="${by}" width="${bw}" height="${bh}" fill="${body}"/>
+    ${tex}${roofPath}${win}
+    <rect x="${dx}" y="${gy-70}" width="38" height="70" fill="${accent}" rx="2"/>
+    <circle cx="${dx+31}" cy="${gy-35}" r="2" fill="${trim}"/>
+    <!-- porch posts -->
+    ${roof!=='flat'?`<rect x="${dx-24}" y="${gy-88}" width="86" height="6" fill="${trim}" opacity=".92"/>
+      <rect x="${dx-24}" y="${gy-88}" width="6" height="88" fill="${trim}" opacity=".92"/>
+      <rect x="${dx+56}" y="${gy-88}" width="6" height="88" fill="${trim}" opacity=".92"/>
+      <rect x="${dx-6}" y="${gy-80}" width="50" height="10" fill="${dark}" opacity=".3" rx="1"/>`:''}
+    <!-- ground + planting -->
+    <rect x="0" y="${gy}" width="${w}" height="${h-gy}" fill="${p[3]}" opacity=".55"/>
+    ${[0,1,2,3,4].map(i=>{const cx=40+i*((w-80)/4)+rnd(seed+i)*22;const r=11+rnd(seed+i*2)*9;
+      return `<circle cx="${cx}" cy="${gy+4}" r="${r}" fill="${p[3]}" opacity=".85"/>`}).join('')}
+    <rect x="0" y="${gy}" width="${w}" height="1.5" fill="${dark}" opacity=".25"/>
+  </svg>`;
 }
 
-        body {
-                      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #333;
+/* ============================================================
+   FLOOR PLANS — defined in real feet. y=0 is the REAR of the
+   house, y=D is the street/front. Rooms tile the footprint
+   exactly (verified: no overlaps, no gaps).
+   ============================================================ */
+const PLAN_DEFS=[
+ {key:'kingsley',name:'The Kingsley',W:64,D:46,heated:2460,beds:4,baths:2.5,stories:1,garageSf:484,
+  pitch:'9:12',plate:"10'-0\"",ridge:"24'-6\"",flow:92,
+  tags:['Single story','Split bedrooms','Front-entry 2-car'],
+  note:'Primary suite isolated at the rear left, three secondary beds across the house. Garage → mudroom → pantry → kitchen runs in a straight line.',
+  rooms:[
+   {t:'PRIMARY BEDROOM',k:'bed', x:0, y:0, w:17,h:16},
+   {t:'PRIMARY BATH',   k:'bath',x:0, y:16,w:10,h:8},
+   {t:'W.I.C.',         k:'clo', x:10,y:16,w:7, h:8},
+   {t:'GREAT ROOM',     k:'live',x:17,y:0, w:21,h:24,open:1},
+   {t:'KITCHEN',        k:'kit', x:38,y:0, w:17,h:13,open:1},
+   {t:'DINING',         k:'live',x:38,y:13,w:17,h:11,open:1},
+   {t:'PANTRY',         k:'clo', x:55,y:0, w:9, h:8},
+   {t:'LAUNDRY',        k:'util',x:55,y:8, w:9, h:8},
+   {t:'MUDROOM',        k:'util',x:55,y:16,w:9, h:8},
+   {t:'BED 2',          k:'bed', x:0, y:24,w:11,h:11},
+   {t:'BED 3',          k:'bed', x:0, y:35,w:11,h:11},
+   {t:'BATH 2',         k:'bath',x:11,y:24,w:9, h:9},
+   {t:'BED 4',          k:'bed', x:11,y:33,w:9, h:13},
+   {t:'HALL',           k:'hall',x:20,y:24,w:10,h:5,open:1},
+   {t:'POWDER',         k:'bath',x:20,y:29,w:10,h:5},
+   {t:'FOYER',          k:'hall',x:20,y:34,w:10,h:12,open:1},
+   {t:'STUDY',          k:'live',x:30,y:24,w:12,h:10},
+   {t:'FLEX',           k:'live',x:30,y:34,w:12,h:12},
+   {t:'GARAGE',         k:'gar', x:42,y:24,w:22,h:22}
+  ]},
+ {key:'harlow',name:'The Harlow',W:46,D:40,heated:2180,mainSf:1444,upperSf:736,beds:3,baths:2.5,stories:2,garageSf:396,
+  pitch:'10:12',plate:"9'-0\"",ridge:"28'-0\"",flow:86,
+  tags:['Two story','Main-floor primary','Narrow lot'],
+  note:'46-foot width fits a tight infill lot. Primary down, two beds and a loft up. Study at the front for a work-from-home client.',
+  rooms:[
+   {t:'GREAT ROOM',     k:'live',x:0, y:0, w:20,h:22,open:1},
+   {t:'KITCHEN',        k:'kit', x:20,y:0, w:14,h:12,open:1},
+   {t:'DINING',         k:'live',x:20,y:12,w:14,h:10,open:1},
+   {t:'PANTRY',         k:'clo', x:34,y:0, w:6, h:7},
+   {t:'MUDROOM',        k:'util',x:34,y:7, w:6, h:7},
+   {t:'POWDER',         k:'bath',x:34,y:14,w:6, h:8},
+   {t:'STAIR',          k:'stair',x:40,y:0,w:6, h:11,open:1},
+   {t:'LAUNDRY',        k:'util',x:40,y:11,w:6, h:11},
+   {t:'PRIMARY BEDROOM',k:'bed', x:0, y:22,w:12,h:12},
+   {t:'PRIMARY BATH',   k:'bath',x:0, y:34,w:12,h:6},
+   {t:'STUDY',          k:'live',x:12,y:22,w:12,h:8},
+   {t:'FOYER',          k:'hall',x:12,y:30,w:12,h:10,open:1},
+   {t:'GARAGE',         k:'gar', x:24,y:22,w:22,h:18}
+  ]},
+ {key:'aurelia',name:'The Aurelia',W:86,D:46,heated:3148,beds:5,baths:3.5,stories:1,garageSf:528,
+  pitch:'6:12',plate:"12'-0\"",ridge:"22'-0\"",flow:95,
+  tags:['Courtyard','5 bed','Guest wing'],
+  note:'Interior courtyard pulls daylight into the middle of an 86-foot-wide plan. The three-bed guest wing closes off completely.',
+  rooms:[
+   {t:'BED 3',          k:'bed', x:0, y:0, w:13,h:12},
+   {t:'BED 4',          k:'bed', x:0, y:12,w:13,h:12},
+   {t:'BATH 3',         k:'bath',x:13,y:0, w:11,h:11},
+   {t:'BED 5',          k:'bed', x:13,y:11,w:11,h:13},
+   {t:'COURTYARD',      k:'court',x:24,y:0,w:20,h:14},
+   {t:'GALLERY',        k:'hall',x:24,y:14,w:20,h:10,open:1},
+   {t:'GREAT ROOM',     k:'live',x:44,y:0, w:22,h:24,open:1},
+   {t:'KITCHEN',        k:'kit', x:66,y:0, w:20,h:13,open:1},
+   {t:'PANTRY',         k:'clo', x:66,y:13,w:10,h:11},
+   {t:'MUDROOM',        k:'util',x:76,y:13,w:10,h:11},
+   {t:'LAUNDRY',        k:'util',x:0, y:24,w:12,h:9},
+   {t:'BATH 4',         k:'bath',x:12,y:24,w:8, h:9},
+   {t:'BED 2',          k:'bed', x:0, y:33,w:20,h:13},
+   {t:'PRIMARY BEDROOM',k:'bed', x:20,y:24,w:24,h:14},
+   {t:'PRIMARY BATH',   k:'bath',x:20,y:38,w:14,h:8},
+   {t:'W.I.C.',         k:'clo', x:34,y:38,w:10,h:8},
+   {t:'DINING',         k:'live',x:44,y:24,w:18,h:10,open:1},
+   {t:'FOYER',          k:'hall',x:44,y:34,w:12,h:12,open:1},
+   {t:'POWDER',         k:'bath',x:56,y:34,w:6, h:12},
+   {t:'GARAGE',         k:'gar', x:62,y:24,w:24,h:22}
+  ]},
+ {key:'wren',name:'The Wren',W:56,D:40,heated:1844,beds:3,baths:2,stories:1,garageSf:396,
+  pitch:'8:12',plate:"9'-0\"",ridge:"21'-6\"",flow:81,
+  tags:['Efficient','Stacked plumbing','Lowest cost/sf'],
+  note:'Simple rectangle, no wasted hall, wet rooms stacked on two plumbing walls. Cheapest per square foot of the four by a wide margin.',
+  rooms:[
+   {t:'PRIMARY BEDROOM',k:'bed', x:0, y:0, w:15,h:13},
+   {t:'PRIMARY BATH',   k:'bath',x:0, y:13,w:15,h:9},
+   {t:'GREAT ROOM',     k:'live',x:15,y:0, w:19,h:22,open:1},
+   {t:'KITCHEN',        k:'kit', x:34,y:0, w:14,h:12,open:1},
+   {t:'DINING',         k:'live',x:34,y:12,w:14,h:10,open:1},
+   {t:'PANTRY',         k:'clo', x:48,y:0, w:8, h:8},
+   {t:'MUDROOM',        k:'util',x:48,y:8, w:8, h:7},
+   {t:'LAUNDRY',        k:'util',x:48,y:15,w:8, h:7},
+   {t:'BED 2',          k:'bed', x:0, y:22,w:11,h:9},
+   {t:'BED 3',          k:'bed', x:0, y:31,w:11,h:9},
+   {t:'BATH 2',         k:'bath',x:11,y:22,w:11,h:9},
+   {t:'LINEN',          k:'clo', x:11,y:31,w:11,h:9},
+   {t:'HALL',           k:'hall',x:22,y:22,w:12,h:8,open:1},
+   {t:'FOYER',          k:'hall',x:22,y:30,w:12,h:10,open:1},
+   {t:'GARAGE',         k:'gar', x:34,y:22,w:22,h:18}
+  ]}
+];
+const ROOM_FILL={live:'#FFFFFF',kit:'#FFFFFF',bed:'#FFFFFF',bath:'#F4F7F8',clo:'#F3F0EA',
+  util:'#F3F0EA',hall:'#FFFFFF',stair:'#FFFFFF',gar:'#EDE8DF',court:'#EFF2EC'};
+
+/* feet → 17'-6" */
+const ftIn=v=>{const f=Math.floor(v+1e-6),i=Math.round((v-f)*12);
+  return i===12?`${f+1}'-0"`:`${f}'-${i}"`};
+/* SVG is XML — every interpolated label must be escaped or exports break */
+const esc=v=>String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const INK='#14110F', THIN='#14110F';
+
+/* openings between rooms: cased openings where both sides are open-plan */
+function planOpenings(P){
+  const O=[], R=P.rooms;
+  for(let i=0;i<R.length;i++)for(let j=i+1;j<R.length;j++){
+    const a=R[i],b=R[j];
+    if(a.k==='court'||b.k==='court')continue;
+    const both=a.open&&b.open, gar=a.k==='gar'||b.k==='gar';
+    if(a.x+a.w===b.x||b.x+b.w===a.x){
+      const x=(a.x+a.w===b.x)?b.x:a.x;
+      const y0=Math.max(a.y,b.y), y1=Math.min(a.y+a.h,b.y+b.h);
+      if(y1-y0>=4.5) O.push({o:'v',p:x,c:(y0+y1)/2,len:Math.min(both?8:2.8,y1-y0-1.5),
+        swing:!both&&!gar, into:a.x<b.x?1:-1});
+    }
+    if(a.y+a.h===b.y||b.y+b.h===a.y){
+      const y=(a.y+a.h===b.y)?b.y:a.y;
+      const x0=Math.max(a.x,b.x), x1=Math.min(a.x+a.w,b.x+b.w);
+      if(x1-x0>=4.5) O.push({o:'h',p:y,c:(x0+x1)/2,len:Math.min(both?8:2.8,x1-x0-1.5),
+        swing:!both&&!gar, into:a.y<b.y?1:-1});
+    }
+  }
+  return O;
 }
 
-        .container {
-                      background: white;
-            border-radius: 12px;
-            padding: 60px 40px;
-            text-align: center;
-            max-width: 600px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+/* standard residential fixture symbols, drawn in feet */
+function fixtures(r,X,Y,L,s){
+  if(s<5) return '';
+  const {x,y,w,h,k}=r, t=r.t;
+  const box=(a,b,c,d,fill='none',op=.8,rad=0)=>`<rect x="${X(a)}" y="${Y(b)}" width="${L(c)}" height="${L(d)}" fill="${fill}" stroke="${INK}" stroke-width=".85" opacity="${op}" rx="${rad}"/>`;
+  const ell=(a,b,c,d,op=.8)=>`<ellipse cx="${X(a)}" cy="${Y(b)}" rx="${L(c)}" ry="${L(d)}" fill="none" stroke="${INK}" stroke-width=".85" opacity="${op}"/>`;
+  const ln=(a,b,c,d,op=.5,sw=.75)=>`<line x1="${X(a)}" y1="${Y(b)}" x2="${X(c)}" y2="${Y(d)}" stroke="${INK}" stroke-width="${sw}" opacity="${op}"/>`;
+  let o='';
+
+  if(k==='kit'){
+    o+=box(x,y,w,2,'#F1EDE6',.85);                                  // counter run
+    o+=ell(x+w*.32,y+1,1.3,.85);                                    // sink
+    o+=box(x+w*.55,y,2.6,2,'none',.8);                              // range
+    o+=ln(x+w*.55+.6,y+.5,x+w*.55+.6,y+1.5,.5)+ln(x+w*.55+2,y+.5,x+w*.55+2,y+1.5,.5);
+    o+=box(x+w-3.2,y,3.2,2.4,'none',.8);                            // refrigerator
+    const iw=Math.min(w-6,8), ih=3.4;
+    if(iw>4) o+=box(x+w/2-iw/2,y+h*.52,iw,ih,'#F1EDE6',.9,1);       // island
+    o+=box(x,y+2,2.2,h-2.4,'none',.45);                             // upper cab dashed run
+  }
+  else if(k==='bath'){
+    const area=w*h, vert=h>=w;
+    if(area<44){                                                     // powder
+      o+=box(x+.4,y+.4,vert?2.2:4.2,vert?4.2:2.2,'#F1EDE6',.85);
+      o+=box(x+w-2.4,y+h-2.9,1.6,2.5,'none',.8,.5)+ell(x+w-1.6,y+h-2.1,.7,.9,.8);
+    } else {
+      o+=box(x+.4,y+.4,Math.min(w-1,5),2,'#F1EDE6',.85);             // vanity
+      o+=ell(x+.4+Math.min(w-1,5)/2,y+1.4,.85,.6,.75);
+      const tw=2.6,th=5;
+      if(h>=th+1){ o+=box(x+w-tw-.4,y+.6,tw,th,'#F4F7F8',.85,.8);    // tub
+        o+=ell(x+w-tw/2-.4,y+.6+th/2,tw/2-.45,th/2-.6,.6); }
+      if(w>=8.5&&h>=8){ o+=box(x+.4,y+h-4.4,3.6,4,'#F4F7F8',.85);    // shower
+        o+=ln(x+.4,y+h-4.4,x+4,y+h-.4,.35)+ln(x+4,y+h-4.4,x+.4,y+h-.4,.35); }
+      o+=box(x+w/2-.8,y+h-2.9,1.6,2.5,'none',.8,.5)+ell(x+w/2,y+h-2.1,.7,.9,.8);
+    }
+  }
+  else if(k==='bed'){
+    const king=/PRIMARY/.test(t), bw=king?6.5:5, bh=king?7:6.7;
+    const cx=x+w/2, headTop=h>=w;
+    if(headTop){
+      o+=box(cx-bw/2,y+.6,bw,bh,'#F1EDE6',.9,.6);
+      o+=ln(cx-bw/2,y+2.1,cx+bw/2,y+2.1,.5);
+      o+=box(cx-bw/2-1.9,y+.6,1.7,1.7,'none',.7)+box(cx+bw/2+.2,y+.6,1.7,1.7,'none',.7);
+    } else {
+      o+=box(x+.6,y+h/2-bw/2,bh,bw,'#F1EDE6',.9,.6);
+      o+=ln(x+2.1,y+h/2-bw/2,x+2.1,y+h/2+bw/2,.5);
+      o+=box(x+.6,y+h/2-bw/2-1.9,1.7,1.7,'none',.7)+box(x+.6,y+h/2+bw/2+.2,1.7,1.7,'none',.7);
+    }
+  }
+  else if(k==='gar'){
+    const cw=5.9,ch=Math.min(14.5,h-4);
+    [-1,1].forEach(sd=>{
+      const cx=x+w/2+sd*(cw/2+0.9), ty=y+h-ch-2;
+      o+=box(cx-cw/2,ty,cw,ch,'none',.32,2.6);
+      o+=box(cx-cw/2+.5,ty+ch*.24,cw-1,ch*.26,'none',.22,1.4);      // cabin
+      o+=ell(cx,ty+ch*.62,cw*.42,ch*.06,.2);
+    });
+  }
+  else if(k==='util'){
+    if(/LAUNDRY/.test(t)){ o+=box(x+.4,y+.4,2.6,2.6,'none',.8)+box(x+3.2,y+.4,2.6,2.6,'none',.8);
+      o+=ell(x+1.7,y+1.7,.85,.85,.5)+ell(x+4.5,y+1.7,.85,.85,.5);
+      o+=box(x+.4,y+h-2.4,Math.min(w-.8,6),2,'#F1EDE6',.7); }
+    else { o+=box(x+.4,y+.4,Math.min(w-.8,7),1.6,'#F1EDE6',.75);
+      o+=[0,1,2].map(i=>box(x+.7+i*1.9,y+h-1.9,1.5,1.5,'none',.55)).join(''); }
+  }
+  else if(k==='clo'){
+    o+=ln(x+.35,y+1.4,x+w-.35,y+1.4,.45)+ln(x+.35,y+1.9,x+w-.35,y+1.9,.35);
+    if(h>6) o+=ln(x+1.4,y+.35,x+1.4,y+h-.35,.45)+ln(x+1.9,y+.35,x+1.9,y+h-.35,.35);
+  }
+  else if(k==='stair'){
+    const n=11, td=(h-1)/n;
+    for(let i=0;i<=n;i++) o+=ln(x+.5,y+.5+i*td,x+w-.5,y+.5+i*td,.55);
+    o+=`<path d="M${X(x+w/2)},${Y(y+h-1.5)} L${X(x+w/2)},${Y(y+1.5)} M${X(x+w/2)-4},${Y(y+2.6)} L${X(x+w/2)},${Y(y+1.2)} L${X(x+w/2)+4},${Y(y+2.6)}" stroke="${INK}" stroke-width="1" fill="none" opacity=".7"/>`;
+  }
+  else if(k==='court'){
+    for(let i=-h;i<w;i+=1.6) o+=ln(Math.max(x,x+i),Math.max(y,y+ (i<0?-i:0)),Math.min(x+w,x+i+h),Math.min(y+h,y+h-(i+h>w?i+h-w:0)),.18);
+  }
+  else if(k==='live'){
+    if(/GREAT|FLEX|STUDY/.test(t)){
+      const sw=Math.min(w-4,7.5);
+      o+=box(x+w/2-sw/2,y+h-4.2,sw,3,'#F1EDE6',.85,.6);            // sofa
+      o+=ln(x+w/2-sw/2,y+h-3.4,x+w/2+sw/2,y+h-3.4,.45);
+      o+=box(x+w/2-2,y+h-8.4,4,1.5,'none',.6);                     // coffee table
+      o+=box(x+w/2-2.6,y+.35,5.2,1.4,'#E8E2D9',.9);                // fireplace
+      o+=ln(x+w/2-1.8,y+.35,x+w/2-1.8,y+1.75,.5)+ln(x+w/2+1.8,y+.35,x+w/2+1.8,y+1.75,.5);
+    } else {                                                        // dining
+      const tw=Math.min(w-5,6.5), th=Math.min(h-4,3.6);
+      o+=ell(x+w/2,y+h/2,tw/2,th/2,.85);
+      const n=3;
+      for(let i=0;i<n;i++){const cx=x+w/2-tw/2+ (i+.5)*(tw/n);
+        o+=box(cx-.8,y+h/2-th/2-1.9,1.6,1.5,'none',.6)+box(cx-.8,y+h/2+th/2+.4,1.6,1.5,'none',.6);}
+    }
+  }
+  return o;
 }
 
-        h1 {
-                      font-size: 48px;
-            margin-bottom: 20px;
-            color: #667eea;
+function planSVG(P,{hot=false,ready=[],active=null,compact=false}={}){
+  const VW=920, M=compact?26:54, s=(VW-M*2)/P.W, VH=P.D*s+M*2;
+  const X=f=>M+f*s, Y=f=>M+f*s, L=f=>f*s;
+  const W=0.25;                                     // half wall thickness, ft
+  let g='';
+
+  /* 1 — wall poché: solid footprint, rooms carved out */
+  g+=`<rect x="${X(-W)}" y="${Y(-W)}" width="${L(P.W+W*2)}" height="${L(P.D+W*2)}" fill="${INK}"/>`;
+  P.rooms.forEach(r=>{
+    g+=`<rect x="${X(r.x+W)}" y="${Y(r.y+W)}" width="${L(r.w-W*2)}" height="${L(r.h-W*2)}" fill="${ROOM_FILL[r.k]||'#fff'}"/>`;
+  });
+
+  /* 2 — openings punched through walls */
+  planOpenings(P).forEach(o=>{
+    const t=L(W*2)+1.2;
+    if(o.o==='v'){
+      const y=Y(o.c-o.len/2), hgt=L(o.len);
+      g+=`<rect x="${X(o.p)-t/2}" y="${y}" width="${t}" height="${hgt}" fill="#fff"/>`;
+      if(o.swing) g+=`<path d="M${X(o.p)},${y} a${hgt},${hgt} 0 0 ${o.into>0?1:0} ${o.into*hgt},${hgt}"
+        fill="none" stroke="${THIN}" stroke-width=".9" opacity=".55"/>
+        <line x1="${X(o.p)}" y1="${y}" x2="${X(o.p)+o.into*hgt}" y2="${y}" stroke="${THIN}" stroke-width="1.6"/>`;
+      else g+=`<line x1="${X(o.p)}" y1="${y}" x2="${X(o.p)}" y2="${y+hgt}" stroke="${THIN}" stroke-width=".8" stroke-dasharray="3 3" opacity=".45"/>`;
+    } else {
+      const x=X(o.c-o.len/2), wid=L(o.len);
+      g+=`<rect x="${x}" y="${Y(o.p)-t/2}" width="${wid}" height="${t}" fill="#fff"/>`;
+      if(o.swing) g+=`<path d="M${x},${Y(o.p)} a${wid},${wid} 0 0 ${o.into>0?0:1} ${wid},${o.into*wid}"
+        fill="none" stroke="${THIN}" stroke-width=".9" opacity=".55"/>
+        <line x1="${x}" y1="${Y(o.p)}" x2="${x}" y2="${Y(o.p)+o.into*wid}" stroke="${THIN}" stroke-width="1.6"/>`;
+      else g+=`<line x1="${x}" y1="${Y(o.p)}" x2="${x+wid}" y2="${Y(o.p)}" stroke="${THIN}" stroke-width=".8" stroke-dasharray="3 3" opacity=".45"/>`;
+    }
+  });
+
+  /* 3 — exterior windows + garage door */
+  P.rooms.forEach(r=>{
+    if(r.k==='clo'||r.k==='court')return;
+    const edges=[];
+    if(r.y===0)         edges.push(['h',r.x,r.x+r.w,0]);
+    if(r.y+r.h===P.D)   edges.push(['h',r.x,r.x+r.w,P.D]);
+    if(r.x===0)         edges.push(['v',r.y,r.y+r.h,0]);
+    if(r.x+r.w===P.W)   edges.push(['v',r.y,r.y+r.h,P.W]);
+    edges.forEach(([o,a,b,p])=>{
+      const len=b-a; if(len<5)return;
+      const isGar = r.k==='gar' && p===P.D && o==='h';
+      const ww = isGar?16:Math.min(8,Math.max(3,len*0.42));
+      if(len<ww+2)return;
+      const c=(a+b)/2, t=L(W*2)+1.4;
+      if(o==='h'){
+        const x=X(c-ww/2), wid=L(ww);
+        g+=`<rect x="${x}" y="${Y(p)-t/2}" width="${wid}" height="${t}" fill="#fff"/>
+            <line x1="${x}" y1="${Y(p)-t/2}" x2="${x+wid}" y2="${Y(p)-t/2}" stroke="${THIN}" stroke-width="1.1"/>
+            <line x1="${x}" y1="${Y(p)+t/2}" x2="${x+wid}" y2="${Y(p)+t/2}" stroke="${THIN}" stroke-width="1.1"/>
+            <line x1="${x}" y1="${Y(p)}" x2="${x+wid}" y2="${Y(p)}" stroke="${THIN}" stroke-width=".7" opacity=".6"/>`;
+        if(isGar) g+=[0.25,0.5,0.75].map(f=>`<line x1="${x+wid*f}" y1="${Y(p)-t/2}" x2="${x+wid*f}" y2="${Y(p)+t/2}" stroke="${THIN}" stroke-width=".7" opacity=".5"/>`).join('');
+      } else {
+        const y=Y(c-ww/2), hgt=L(ww);
+        g+=`<rect x="${X(p)-t/2}" y="${y}" width="${t}" height="${hgt}" fill="#fff"/>
+            <line x1="${X(p)-t/2}" y1="${y}" x2="${X(p)-t/2}" y2="${y+hgt}" stroke="${THIN}" stroke-width="1.1"/>
+            <line x1="${X(p)+t/2}" y1="${y}" x2="${X(p)+t/2}" y2="${y+hgt}" stroke="${THIN}" stroke-width="1.1"/>
+            <line x1="${X(p)}" y1="${y}" x2="${X(p)}" y2="${y+hgt}" stroke="${THIN}" stroke-width=".7" opacity=".6"/>`;
+      }
+    });
+  });
+
+  /* 4 — fixtures */
+  P.rooms.forEach(r=>{ g+=fixtures(r,X,Y,L,s); });
+
+  /* 5 — labels */
+  P.rooms.forEach(r=>{
+    const pw=L(r.w), ph=L(r.h);
+    if(pw<26||ph<16) return;
+    // keep the label off the furniture
+    let fy=0.5;
+    if(r.k==='bed'&&r.h>=10) fy=0.82;
+    else if(r.k==='kit')     fy=0.30;
+    else if(r.k==='live'&&/GREAT|FLEX|STUDY/.test(r.t)) fy=0.38;
+    const cx=X(r.x+r.w/2), cy=Y(r.y+r.h*fy);
+    const nm=r.t, fs=Math.min(compact?19:10.5,Math.max(6.5,pw/nm.length*(compact?2.4:1.7)));
+    const showDim = ph>30 && pw>52 && r.k!=='gar';
+    // two-pass halo: white stroke underneath, fill on top (works in every renderer)
+    const T=(tx,ty,size,weight,fill,str)=>{
+      const base=`x="${tx}" y="${ty}" text-anchor="middle" font-family="Inter,sans-serif" font-size="${size}" font-weight="${weight}" letter-spacing=".04em"`;
+      return `<text ${base} fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linejoin="round">${str}</text>
+              <text ${base} fill="${fill}">${str}</text>`;
+    };
+    g+=T(cx,cy+(showDim?-2:3),fs,650,INK,esc(nm));
+    if(showDim) g+=T(cx,cy+(compact?18:11),Math.min(compact?13:8.5,fs*.8),400,'#6E675F',`${ftIn(r.w)} X ${ftIn(r.h)}`);
+  });
+
+  /* 6 — dimension strings, north, scale, notes */
+  const dy=Y(P.D)+26, dx=X(P.W)+26;
+  const tick=(x,y,v)=>`<line x1="${x}" y1="${y-4}" x2="${x}" y2="${y+4}" stroke="#6E675F" stroke-width="1"/>`;
+  let dim=`<line x1="${X(0)}" y1="${dy}" x2="${X(P.W)}" y2="${dy}" stroke="#6E675F" stroke-width="1"/>
+    ${tick(X(0),dy)}${tick(X(P.W),dy)}
+    <rect x="${X(P.W/2)-30}" y="${dy-7}" width="60" height="14" fill="#F7F4EF"/>
+    <text x="${X(P.W/2)}" y="${dy+4}" text-anchor="middle" font-size="10" font-family="Inter,sans-serif" fill="#4A443E">${ftIn(P.W)}</text>
+    <line x1="${dx}" y1="${Y(0)}" x2="${dx}" y2="${Y(P.D)}" stroke="#6E675F" stroke-width="1"/>
+    <line x1="${dx-4}" y1="${Y(0)}" x2="${dx+4}" y2="${Y(0)}" stroke="#6E675F" stroke-width="1"/>
+    <line x1="${dx-4}" y1="${Y(P.D)}" x2="${dx+4}" y2="${Y(P.D)}" stroke="#6E675F" stroke-width="1"/>
+    <rect x="${dx-8}" y="${Y(P.D/2)-32}" width="16" height="64" fill="#F7F4EF"/>
+    <text x="${dx}" y="${Y(P.D/2)}" text-anchor="middle" font-size="10" font-family="Inter,sans-serif" fill="#4A443E"
+      transform="rotate(90 ${dx} ${Y(P.D/2)})">${ftIn(P.D)}</text>`;
+  if(compact) dim='';
+  const meta = compact?'' : `
+    <g transform="translate(${X(P.W)-4},${Y(0)-30})">
+      <circle cx="0" cy="0" r="11" fill="none" stroke="#6E675F" stroke-width=".9"/>
+      <path d="M0,7 L0,-8 M-3.5,-3.5 L0,-9 L3.5,-3.5" stroke="${INK}" stroke-width="1.3" fill="none"/>
+      <text x="0" y="-14" text-anchor="middle" font-size="8.5" font-family="Inter,sans-serif" fill="#6E675F">N</text></g>
+    <text x="${X(0)}" y="${Y(0)-22}" font-size="11" font-weight="650" font-family="Inter,sans-serif" fill="${INK}">
+      ${esc(P.name.toUpperCase())} — ${P.stories>1?'MAIN LEVEL':'FLOOR PLAN'}</text>
+    <text x="${X(0)}" y="${Y(0)-9}" font-size="8.5" font-family="Inter,sans-serif" fill="#6E675F">
+      ${(P.mainSf||P.heated).toLocaleString()} SF HEATED · ${P.beds} BED · ${P.baths} BATH · ${P.plate} PLATE · ${P.pitch} PITCH · SCALE 1/8" = 1'-0"</text>
+    <g transform="translate(${X(0)},${VH-16})">
+      <rect x="0" y="-4" width="${L(5)}" height="4" fill="${INK}"/>
+      <rect x="${L(5)}" y="-4" width="${L(5)}" height="4" fill="none" stroke="${INK}" stroke-width=".8"/>
+      <text x="${L(10)+6}" y="0" font-size="8" font-family="Inter,sans-serif" fill="#6E675F">10'</text></g>`;
+
+  /* 7 — click targets */
+  let hots='';
+  if(hot) P.rooms.forEach(r=>{
+    const cls='room-hot'+(ready.includes(r.t)?' ready':'')+(active===r.t?' act':'');
+    hots+=`<rect class="${cls}" x="${X(r.x)}" y="${Y(r.y)}" width="${L(r.w)}" height="${L(r.h)}" data-room="${esc(r.t)}"><title>${esc(r.t)}</title></rect>`;
+  });
+
+  return `<svg viewBox="0 0 ${VW} ${VH}" width="100%" style="background:#F7F4EF;border-radius:6px">
+    ${g}${dim}${meta}${hots}</svg>`;
 }
 
-        p {
-                      font-size: 18px;
-            color: #666;
-            margin-bottom: 30px;
-            line-height: 1.6;
+function roomZoomSVG(planKey,roomName){
+  const P=PLAN_DEFS.find(p=>p.key===planKey); if(!P) return '';
+  const r=P.rooms.find(x=>x.t===roomName); if(!r) return '';
+  const mini={...P, W:r.w, D:r.h, rooms:[{...r,x:0,y:0}]};
+  return planSVG(mini,{compact:true});
+}
+function roomSVG(roomName,styleKey,seed,w=520,h=330){
+  const p=STYLES[styleKey].pal;
+  const wall=p[0], dark=p[1], wood=p[2], soft=p[3], mid=p[4];
+  const hz=h*0.56;
+  const vx=w*0.5, vy=hz-14;
+  const t=roomName.toLowerCase();
+  const F=(x,y,ww,hh,c,o=1,r=2)=>`<rect x="${x}" y="${y}" width="${ww}" height="${hh}" fill="${c}" opacity="${o}" rx="${r}"/>`;
+  // extruded block: front face + receding top face
+  const BLK=(x,y,ww,hh,d,cf,ct,o=1)=>
+    `<polygon points="${x},${y} ${x+ww},${y} ${x+ww-d*.45},${y-d*.55} ${x+d*.45},${y-d*.55}" fill="${ct}" opacity="${o}"/>
+     <rect x="${x}" y="${y}" width="${ww}" height="${hh}" fill="${cf}" opacity="${o}"/>`;
+  const shade=(c,a)=>`<rect x="0" y="0" width="0" height="0" fill="${c}" opacity="${a}"/>`;
+  let furn='';
+  if(t.includes('kitchen')||t.includes('pantry')){
+    const runY=hz-14, runH=54;
+    furn =
+      // upper cabinets + backsplash
+      F(w*.14,hz-126,w*.30,46,mid,.95,1)+F(w*.14,hz-126,w*.30,3,dark,.35,0)
+      +[0,1].map(i=>`<line x1="${w*.14+ (i+1)*(w*.30/2)}" y1="${hz-126}" x2="${w*.14+(i+1)*(w*.30/2)}" y2="${hz-80}" stroke="${dark}" stroke-opacity=".22" stroke-width="1.4"/>`).join('')
+      +F(w*.14,hz-80,w*.44,32,soft,.35,0)                       // backsplash band
+      // base run + counter
+      +BLK(w*.14,runY-runH,w*.44,runH,16,mid,wall)
+      +F(w*.13,runY-runH-7,w*.46,8,dark,.8,1)                   // counter slab
+      +F(w*.14,runY-6,w*.44,6,dark,.25,0)                       // toe kick
+      +[0,1,2,3].map(i=>`<line x1="${w*.14+(i+1)*(w*.44/4)}" y1="${runY-runH+2}" x2="${w*.14+(i+1)*(w*.44/4)}" y2="${runY-6}" stroke="${dark}" stroke-opacity=".2" stroke-width="1.4"/>`).join('')
+      +[0,1,2,3].map(i=>F(w*.14+(i+1)*(w*.44/4)-14,runY-runH+16,10,3,dark,.55,1)).join('')  // pulls
+      // range hood
+      +`<polygon points="${w*.28},${hz-126} ${w*.40},${hz-126} ${w*.375},${hz-92} ${w*.305},${hz-92}" fill="${dark}" opacity=".6"/>`
+      // island
+      +BLK(w*.30,h-92,w*.40,52,26,mid,wall)
+      +F(w*.285,h-99,w*.43,9,dark,.85,1)
+      +F(w*.30,h-46,w*.40,6,dark,.28,0)
+      // pendants over island
+      +[0,1].map(i=>{const cx=w*.40+i*w*.20, sy=h-128;
+        return `<line x1="${cx}" y1="${hz-138}" x2="${cx}" y2="${sy}" stroke="${dark}" stroke-opacity=".45" stroke-width="1.4"/>
+        <path d="M${cx-12},${sy+15} L${cx+12},${sy+15} L${cx+6},${sy} L${cx-6},${sy} Z" fill="${dark}" opacity=".78"/>
+        <ellipse cx="${cx}" cy="${sy+16}" rx="14" ry="3.5" fill="#FFE9C4" opacity=".6"/>`}).join('');
+  } else if(t.includes('great')||t.includes('living')||t.includes('flex')||t.includes('study')){
+    furn =
+      // fireplace on back wall
+      F(w*.42,hz-132,w*.16,112,mid,.9,1)+F(w*.445,hz-96,w*.11,58,dark,.55,2)
+      +F(w*.40,hz-104,w*.20,7,wood,.9,1)
+      // rug
+      +`<ellipse cx="${w*.5}" cy="${h-46}" rx="${w*.34}" ry="30" fill="${soft}" opacity=".38"/>`
+      // sofa
+      +BLK(w*.20,h-96,w*.34,40,22,soft,mid)
+      +F(w*.20,h-118,w*.34,24,soft,.92,4)
+      +F(w*.185,h-104,w*.035,34,soft,.8,4)+F(w*.505,h-104,w*.035,34,soft,.8,4)
+      +F(w*.24,h-100,w*.09,12,wall,.55,3)+F(w*.40,h-100,w*.09,12,wall,.55,3)
+      // armchair
+      +BLK(w*.62,h-84,w*.16,32,18,mid,wall)+F(w*.62,h-102,w*.16,20,mid,.9,4)
+      // coffee table (foreground)
+      +BLK(w*.34,h-40,w*.24,11,16,wood,wood)
+      +F(w*.375,h-29,4,15,dark,.5,1)+F(w*.545,h-29,4,15,dark,.5,1);
+  } else if(t.includes('primary suite')||t.includes('bed')){
+    furn =
+      // headboard
+      F(w*.28,h-152,w*.44,48,soft,.9,4)
+      // bed
+      +BLK(w*.26,h-104,w*.48,50,30,wall,wall)
+      +F(w*.26,h-112,w*.48,16,soft,.75,3)                    // duvet fold
+      +F(w*.31,h-124,w*.13,17,wall,.98,4)+F(w*.56,h-124,w*.13,17,wall,.98,4)  // pillows
+      +F(w*.26,h-54,w*.48,6,dark,.22,0)
+      // nightstands + lamps
+      +BLK(w*.13,h-84,w*.11,32,14,wood,wood)+BLK(w*.76,h-84,w*.11,32,14,wood,wood)
+      +[w*.185,w*.815].map(cx=>`<path d="M${cx-11},${h-92} L${cx+11},${h-92} L${cx+7},${h-110} L${cx-7},${h-110} Z" fill="${wall}" opacity=".95"/>
+        <rect x="${cx-2}" y="${h-92}" width="4" height="8" fill="${dark}" opacity=".6"/>`).join('')
+      +`<ellipse cx="${w*.5}" cy="${h-40}" rx="${w*.3}" ry="22" fill="${soft}" opacity=".3"/>`;
+  } else if(t.includes('bath')){
+    furn =
+      // mirror + vanity
+      F(w*.14,hz-124,w*.26,58,'#DCE6EA',.5,3)+F(w*.14,hz-124,w*.26,58,'none',1,3)
+      +`<rect x="${w*.14}" y="${hz-124}" width="${w*.26}" height="58" fill="none" stroke="${wall}" stroke-width="3" rx="3"/>`
+      +BLK(w*.12,hz-16,w*.30,44,18,wood,wall)
+      +F(w*.11,hz-23,w*.32,8,wall,.95,1)
+      +F(w*.22,hz-30,w*.10,8,wall,.9,3)                        // basin
+      +`<path d="M${w*.27},${hz-32} v-14 h10" fill="none" stroke="${dark}" stroke-opacity=".6" stroke-width="2.4"/>`
+      // freestanding tub
+      +`<path d="M${w*.54},${h-52} q0,-36 ${w*.16},-36 q${w*.16},0 ${w*.16},36 z" fill="${wall}" opacity=".96"/>
+        <ellipse cx="${w*.70}" cy="${h-86}" rx="${w*.15}" ry="9" fill="${soft}" opacity=".55"/>
+        <path d="M${w*.86},${h-96} v-30" stroke="${dark}" stroke-opacity=".5" stroke-width="2.4" fill="none"/>`
+      // tile grid on wet wall
+      +[0,1,2,3].map(i=>`<line x1="${w*.44}" y1="${hz-120+i*30}" x2="${w*.60}" y2="${hz-120+i*30}" stroke="${dark}" stroke-opacity=".14" stroke-width="1.2"/>`).join('');
+  } else if(t.includes('dining')){
+    furn =
+      `<ellipse cx="${w*.5}" cy="${h-44}" rx="${w*.32}" ry="26" fill="${soft}" opacity=".32"/>`
+      +[0,1,2,3].map(i=>F(w*.28+i*w*.15,h-104,w*.075,44,mid,.85,3)).join('')   // far chairs
+      +BLK(w*.22,h-76,w*.56,12,20,wood,wood)
+      +F(w*.27,h-64,5,26,dark,.45,1)+F(w*.715,h-64,5,26,dark,.45,1)
+      +[0,1,2].map(i=>F(w*.32+i*w*.16,h-62,w*.075,40,mid,.95,3)).join('')      // near chairs
+      +`<line x1="${w*.5}" y1="${hz-140}" x2="${w*.5}" y2="${hz-96}" stroke="${dark}" stroke-opacity=".45" stroke-width="1.6"/>
+        <path d="M${w*.5-26},${hz-84} L${w*.5+26},${hz-84} L${w*.5+16},${hz-98} L${w*.5-16},${hz-98} Z" fill="${dark}" opacity=".7"/>
+        <ellipse cx="${w*.5}" cy="${hz-82}" rx="30" ry="5" fill="#FFE9C4" opacity=".5"/>`;
+  } else if(t.includes('foyer')||t.includes('hall')||t.includes('stair')){
+    furn =
+      F(w*.40,hz-118,w*.20,118,wood,.92,2)+F(w*.575,hz-64,7,7,mid,1,4)
+      +F(w*.40,hz-118,w*.20,5,dark,.3,0)
+      +BLK(w*.14,hz-12,w*.16,34,14,wood,wood)
+      +`<ellipse cx="${w*.5}" cy="${h-38}" rx="${w*.24}" ry="18" fill="${soft}" opacity=".4"/>
+        <line x1="${w*.72}" y1="${hz-138}" x2="${w*.72}" y2="${hz-104}" stroke="${dark}" stroke-opacity=".4" stroke-width="1.4"/>
+        <circle cx="${w*.72}" cy="${hz-98}" r="8" fill="${dark}" opacity=".65"/>`;
+  } else {
+    furn =
+      BLK(w*.12,hz-10,w*.30,44,18,mid,wall)+F(w*.11,hz-17,w*.32,8,dark,.7,1)
+      +F(w*.52,hz-124,w*.30,64,mid,.9,2)
+      +[0,1,2].map(i=>`<line x1="${w*.52}" y1="${hz-104+i*20}" x2="${w*.82}" y2="${hz-104+i*20}" stroke="${dark}" stroke-opacity=".2" stroke-width="1.4"/>`).join('')
+      +BLK(w*.30,h-64,w*.24,14,16,wood,wood);
+  }
+  return `<svg viewBox="0 0 ${w} ${h}" width="100%" style="border-radius:8px;background:${wall}">
+    <rect width="${w}" height="${h}" fill="${wall}"/>
+    <!-- perspective floor -->
+    <path d="M0,${h} L${w},${h} L${w*.86},${hz} L${w*.14},${hz} Z" fill="${wood}" opacity=".55"/>
+    ${[1,2,3,4,5].map(i=>`<line x1="${w*(i/6)}" y1="${h}" x2="${vx+(w*(i/6)-vx)*.3}" y2="${hz}" stroke="${dark}" stroke-opacity=".1" stroke-width="1"/>`).join('')}
+    <!-- side walls -->
+    <path d="M0,0 L${w*.14},${hz-140} L${w*.14},${hz} L0,${h} Z" fill="${mid}" opacity=".45"/>
+    <path d="M${w},0 L${w*.86},${hz-140} L${w*.86},${hz} L${w},${h} Z" fill="${mid}" opacity=".3"/>
+    <!-- ceiling -->
+    <path d="M0,0 L${w},0 L${w*.86},${hz-140} L${w*.14},${hz-140} Z" fill="${wall}" opacity=".85"/>
+    <!-- back wall + window -->
+    <rect x="${w*.14}" y="${hz-140}" width="${w*.72}" height="140" fill="${mid}" opacity=".62"/>
+    <rect x="${w*.14}" y="${hz-140}" width="${w*.72}" height="4" fill="${wall}" opacity=".9"/>
+    <rect x="${w*.14}" y="${hz-9}" width="${w*.72}" height="9" fill="${wall}" opacity=".85"/>
+    <rect x="${w*.62}" y="${hz-124}" width="${w*.2}" height="104" fill="#DCE6EA" opacity=".9" rx="1"/>
+    <rect x="${w*.62}" y="${hz-124}" width="${w*.2}" height="104" fill="none" stroke="${wall}" stroke-width="5"/>
+    <line x1="${w*.72}" y1="${hz-124}" x2="${w*.72}" y2="${hz-20}" stroke="${wall}" stroke-width="4"/>
+    <path d="M${w*.62},${hz-20} L${w*.82},${hz-124} L${w*.82},${hz-20} Z" fill="#fff" opacity=".18"/>
+    ${furn}
+    <!-- light pool -->
+    <ellipse cx="${w*.68}" cy="${h*.86}" rx="${w*.3}" ry="34" fill="#fff" opacity=".1"/>
+  </svg>`;
 }
 
-        .cta-button {
-                      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 15px 40px;
-            border: none;
-            border-radius: 8px;
-            font-size: 16px;
-            cursor: pointer;
-            transition: transform 0.3s ease;
-            text-decoration: none;
-            display: inline-block;
+/* ============================================================
+   MARKETING VISUALS
+   ============================================================ */
+function paintSite(){
+  $('#heroVis').innerHTML = elevationSVG('farmhouse',4,520,300)
+    + `<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">
+        <div style="border:1px solid var(--line);border-radius:8px;padding:9px 11px;font-size:11.5px;color:#6B645C">
+          <b style="color:#14110F">Plan locked</b> · The Kingsley · 2,460 sf</div>
+        <div style="border:1px solid var(--line);border-radius:8px;padding:9px 11px;font-size:11.5px;color:#6B645C">
+          <b style="color:#C2632F">15 / 15 rooms</b> generated</div>
+      </div>`;
+  $('#v1').innerHTML = `<div style="font-size:12px;color:var(--muted2);line-height:1.9">
+    <div><span style="color:var(--muted)">Square footage</span> — 2,500</div>
+    <div><span style="color:var(--muted)">Beds / baths</span> — 4 / 2.5</div>
+    <div><span style="color:var(--muted)">Budget</span> — $780,000</div>
+    <div style="margin-top:8px;color:var(--bone);font-style:italic">"We host 20+ people at Thanksgiving…"</div>
+    <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap">
+      ${['Open great room','Real mudroom','Butler pantry'].map(c=>`<span class="chip" style="font-size:11px;padding:4px 10px">${c}</span>`).join('')}</div></div>`;
+  $('#v2').innerHTML = `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">
+      ${['farmhouse','transitional','contemporary','craftsman','coastal','mediterranean'].map((k,i)=>
+        `<div style="border-radius:6px;overflow:hidden;position:relative;${i===0?'outline:2px solid var(--clay)':''}">${elevationSVG(k,i+11,200,120)}</div>`).join('')}
+    </div>
+    <div style="margin-top:9px;font-size:11.5px;color:var(--muted2)">Modern Farmhouse <b style="color:var(--clay2)">62%</b> · Transitional 24% · Coastal 14%</div>`;
+  $('#v3').innerHTML = elevationSVG('farmhouse',22,420,220);
+  $('#v4').innerHTML = planSVG(PLAN_DEFS[0]);
+  $('#v5').innerHTML = `<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+      ${['KITCHEN','GREAT ROOM','PRIMARY BEDROOM','PRIMARY BATH'].map(r=>
+        `<div style="background:#F7F4EF;border-radius:5px;padding:4px">${roomZoomSVG('kingsley',r)}</div>`).join('')}</div>
+      <div style="margin-top:9px;display:flex;gap:4px;align-items:center;font-size:11px;color:var(--muted2)">
+        ${STYLES.farmhouse.pal.map(c=>`<i style="width:14px;height:14px;border-radius:3px;background:${c};display:block"></i>`).join('')}
+        <span style="margin-left:6px">every room sized from the locked plan, one palette</span></div>`;
 }
 
-        .cta-button:hover {
-                      transform: translateY(-2px);
-        }
-    </style>
-      </head>
-      <body>
-          <div class="container">
-              <h1>🏠 Homes by AI</h1>
-              <p>Coming soon... Finding your perfect home with artificial intelligence</p>
-              <button class="cta-button">Get Started</button>
+/* ============================================================
+   APP
+   ============================================================ */
+function openApp(){document.body.dataset.view='app';window.scrollTo(0,0);render()}
+function closeApp(){document.body.dataset.view='site';window.scrollTo(0,0)}
+const scrollTop=()=>document.querySelector('.stage')?.scrollTo?.(0,0);
+const bringIntoView=n=>n?.scrollIntoView?.({behavior:'smooth',block:'center'});
+function go(step){ if(!unlocked(step))return; S.step=step; render(); scrollTop(); }
+
+function renderNav(){
+  $('#navSteps').innerHTML='';
+  STEPS.forEach(s=>{
+    const ok=unlocked(s.id);
+    const done = STEPS.findIndex(x=>x.id===S.step) > STEPS.findIndex(x=>x.id===s.id) && ok;
+    const b=el(`<button class="navstep ${S.step===s.id?'on':''} ${done?'done':''}" ${ok?'':'disabled'}>
+      <span class="nsn">${done?'✓':s.n}</span>${s.label}</button>`);
+    b.onclick=()=>go(s.id);
+    $('#navSteps').appendChild(b);
+  });
+  $('#pName').textContent=S.brief.name||'Untitled project';
+  $('#pClient').textContent=S.brief.client?'· '+S.brief.client:'';
+  if($('#credN')) $('#credN').textContent = S.paid ? 'unlimited' : S.credits;
+  const d=$('#dnaMini');
+  if(S.dna.scored){
+    const st=STYLES[S.dna.primary];
+    d.innerHTML=`<div style="color:var(--bone);font-weight:560;margin-bottom:6px">${st.name}</div>
+      <div class="swatches">${st.pal.map(c=>`<i class="sw" style="background:${c}"></i>`).join('')}</div>
+      <div style="margin-top:9px;line-height:1.8">${st.mats.map(m=>`<div>· ${m}</div>`).join('')}</div>`;
+  } else d.textContent='Not established yet';
+}
+
+/* ---- credits / paywall ---- */
+function spend(n=1){
+  if(S.credits<n){paywall('credits');return false}
+  S.credits-=n; if($('#credN'))$('#credN').textContent=S.paid?'unlimited':S.credits; return true;
+}
+function paywall(reason){
+  const copy={
+    credits:['You\'re out of free generations','Three was just to prove it works. A real project runs 60–120 generations from brief to full house.'],
+    export:['Exporting is a paid feature','Concept PDFs, spec sheets, and the client portal link all live on the paid plans.'],
+    upgrade:['Pick a plan','Every plan includes unlimited free client seats.'],
+    invite:['Client portal is a paid feature','Invite your homeowner into a branded portal where they approve room by room.']
+  }[reason]||copy.upgrade;
+  $('#modalBody').innerHTML=`
+    <div style="text-align:center;max-width:60ch;margin:0 auto 30px">
+      <div class="kicker">Upgrade</div>
+      <h2 class="serif">${copy[0]}</h2>
+      <p class="lead">${copy[1]}</p>
+    </div>
+    <div class="prices">
+      <div class="price"><div class="pname">STUDIO</div><p class="pdesc">3 projects · 150 gens/mo</p>
+        <div class="pamt">$99<small>/mo</small></div>
+        <button class="btn btn-o" style="width:100%;justify-content:center;margin-top:20px" onclick="fakePay('Studio')">Choose Studio</button></div>
+      <div class="price feat"><div class="pbadge">Most popular</div><div class="pname">BUILDER</div>
+        <p class="pdesc">Unlimited projects · 750 gens/mo · selections + portal</p>
+        <div class="pamt">$299<small>/mo</small></div>
+        <button class="btn btn-p" style="width:100%;justify-content:center;margin-top:20px" onclick="fakePay('Builder')">Choose Builder</button></div>
+      <div class="price"><div class="pname">FIRM</div><p class="pdesc">Unlimited everything · API · SSO</p>
+        <div class="pamt">$799<small>/mo</small></div>
+        <button class="btn btn-o" style="width:100%;justify-content:center;margin-top:20px" onclick="fakePay('Firm')">Choose Firm</button></div>
+    </div>
+    <p class="mini">Demo only — no payment is processed.</p>`;
+  $('#modal').classList.add('open');
+}
+function closeModal(){$('#modal').classList.remove('open')}
+function fakePay(tier){
+  S.credits=999; S.paid=tier;
+  document.querySelector('.credits').innerHTML=`${tier} plan · <b id="credN">unlimited</b>`;
+  closeModal();
+}
+
+/* ---- generation simulator ----------------------------------
+   THIS is the only place that would call a real model.
+   Server-side: POST /api/generate { type, styleDNA, planGeometry,
+   roomSpec, prompt } -> image URLs. Key never touches the client.
+------------------------------------------------------------- */
+function generate(node, lines, ms, done){
+  let i=0;
+  node.innerHTML=`<div class="gen">
+      <div style="font-size:14px;color:var(--bone);margin-bottom:14px">Generating…</div>
+      <div class="bar"><i style="width:4%"></i></div>
+      <div class="genlog"></div></div>`;
+  const bar=node.querySelector('.bar i'), log=node.querySelector('.genlog');
+  const tick=setInterval(()=>{
+    if(i<lines.length){ log.appendChild(el(`<div>› ${lines[i]}</div>`)); log.scrollTop=1e5; i++; }
+    bar.style.width=Math.min(96,(i/lines.length)*100)+'%';
+  }, ms/lines.length);
+  setTimeout(()=>{clearInterval(tick); done()}, ms+120);
+}
+
+/* ============================================================
+   SCREENS
+   ============================================================ */
+function render(){
+  renderNav();
+  ({brief:scBrief,dna:scDNA,exterior:scExt,plan:scPlan,house:scHouse,sel:scSel,share:scShare})[S.step]();
+}
+
+/* ---------- 1. BRIEF ---------- */
+function scBrief(){
+  const b=S.brief;
+  const WANTS=['Open great room','Real mudroom','Butler pantry','Covered porch','Home office','Bonus room','3-car garage','Outdoor kitchen','Wine room','Guest suite','Vaulted ceilings','Walk-in shower'];
+  $('#stage').innerHTML=`
+    <div class="stagehead"><h2 class="serif">Project brief</h2>
+      <p>Everything downstream is conditioned on this. The messy notes at the bottom matter more than you'd think — that's where the house actually comes from.</p></div>
+    <div class="grid2" style="align-items:start">
+      <div class="panel">
+        <div class="row2">
+          <div class="field"><label>Project name</label><input class="inp" id="f_name" value="${b.name}"></div>
+          <div class="field"><label>Client</label><input class="inp" id="f_client" value="${b.client}"></div>
+        </div>
+        <div class="row">
+          <div class="field"><label>Target sq ft</label><input class="inp" id="f_sqft" type="number" value="${b.sqft}"></div>
+          <div class="field"><label>Bedrooms</label><input class="inp" id="f_beds" type="number" value="${b.beds}"></div>
+          <div class="field"><label>Bathrooms</label><input class="inp" id="f_baths" type="number" step=".5" value="${b.baths}"></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label>Stories</label><select class="inp" id="f_stories"><option ${b.stories==1?'selected':''}>1</option><option ${b.stories==2?'selected':''}>2</option></select></div>
+          <div class="field"><label>Budget</label><input class="inp" id="f_budget" type="number" step="10000" value="${b.budget}"></div>
+        </div>
+        <div class="field"><label>Lot</label><input class="inp" id="f_lot" value="${b.lot}"></div>
+        <div class="field"><label>Client notes — the real brief</label>
+          <textarea class="inp" id="f_notes">${b.notes}</textarea></div>
+      </div>
+      <div class="panel">
+        <div class="field"><label>Must-haves</label>
+          <div class="chips" id="wantChips">
+            ${WANTS.map(w=>`<button class="chip ${b.wants.includes(w)?'on':''}" data-w="${w}">${w}</button>`).join('')}
           </div>
-      </body>
-      </html>
+        </div>
+        <div style="border-top:1px solid var(--lineD);margin:22px 0;padding-top:20px">
+          <div style="font-size:12.5px;color:var(--muted2);margin-bottom:12px">Derived targets</div>
+          <div class="kv"><span>Cost per sq ft</span><b id="d_psf"></b></div>
+          <div class="kv"><span>Footprint (1 story)</span><b id="d_fp"></b></div>
+          <div class="kv"><span>Plan archetypes matched</span><b id="d_arch"></b></div>
+        </div>
+        <button class="btn btn-p" style="width:100%;justify-content:center" onclick="saveBrief()">Continue to Style DNA →</button>
+      </div>
+    </div>`;
+  const sync=()=>{
+    const sq=+$('#f_sqft').value||1, bu=+$('#f_budget').value||0;
+    $('#d_psf').textContent=money(bu/sq)+' / sf';
+    $('#d_fp').textContent=Math.round(sq/(+$('#f_stories').value))+' sf';
+    $('#d_arch').textContent=PLAN_DEFS.filter(p=>Math.abs(p.heated-sq)<900).length+' of 4';
+  };
+  ['f_sqft','f_budget','f_stories'].forEach(id=>$('#'+id).oninput=sync); sync();
+  $('#wantChips').onclick=e=>{const t=e.target.closest('.chip'); if(!t)return; t.classList.toggle('on');};
+}
+function saveBrief(){
+  const g=id=>$('#'+id).value;
+  Object.assign(S.brief,{name:g('f_name'),client:g('f_client'),sqft:+g('f_sqft'),beds:+g('f_beds'),
+    baths:+g('f_baths'),stories:+g('f_stories'),budget:+g('f_budget'),lot:g('f_lot'),notes:g('f_notes'),
+    wants:[...document.querySelectorAll('#wantChips .chip.on')].map(c=>c.dataset.w)});
+  go('dna');
+}
+
+/* ---------- 2. STYLE DNA ---------- */
+function scDNA(){
+  const deck=[];
+  STYLE_KEYS.forEach((k,i)=>{deck.push({k,seed:i*7+3});deck.push({k,seed:i*7+41})});
+  $('#stage').innerHTML=`
+    <div class="stagehead"><h2 class="serif">Style DNA</h2>
+      <p>Hand this screen to your client. Twelve exteriors, love or pass. Ninety seconds later you have a taste profile that governs every render for the rest of the project.</p></div>
+    <div class="banner c"><span>◆</span><div>This is the step every competitor skips. Without it, room five looks nothing like room one.</div></div>
+    <div class="grid4" id="deck">
+      ${deck.map((d,i)=>`<div class="tile" data-i="${i}" data-k="${d.k}">
+        ${elevationSVG(d.k,d.seed,300,190)}
+        <div class="tilebody" style="display:flex;gap:8px">
+          <button class="btn btn-o btn-sm vote" data-v="0" style="flex:1;justify-content:center">Pass</button>
+          <button class="btn btn-d btn-sm vote" data-v="1" style="flex:1;justify-content:center;background:var(--sage);color:#fff">Love</button>
+        </div></div>`).join('')}
+    </div>
+    <div class="panel" style="margin-top:22px;display:flex;align-items:center;gap:20px;flex-wrap:wrap">
+      <div style="flex:1;min-width:240px">
+        <div style="font-size:12.5px;color:var(--muted2);margin-bottom:8px">Rated <b id="rated">0</b> of 12 — rate at least 6</div>
+        <div class="bar"><i id="dnabar" style="width:0"></i></div>
+      </div>
+      <button class="btn btn-p" id="dnaGo" disabled onclick="scoreDNA()">Lock Style DNA →</button>
+    </div>
+    <div id="dnaOut"></div>`;
+  $('#deck').onclick=e=>{
+    const v=e.target.closest('.vote'); if(!v)return;
+    const tile=v.closest('.tile');
+    S.dna.votes[tile.dataset.i]={k:tile.dataset.k,v:+v.dataset.v};
+    tile.style.opacity=.35; tile.querySelectorAll('.vote').forEach(b=>b.disabled=true);
+    tile.insertAdjacentHTML('afterbegin',`<span class="pill ${+v.dataset.v?'g':'d'}">${+v.dataset.v?'Loved':'Passed'}</span>`);
+    const n=Object.keys(S.dna.votes).length;
+    $('#rated').textContent=n; $('#dnabar').style.width=(n/12*100)+'%';
+    $('#dnaGo').disabled=n<6;
+  };
+}
+function scoreDNA(){
+  const tally={}; STYLE_KEYS.forEach(k=>tally[k]=0);
+  Object.values(S.dna.votes).forEach(o=>{if(o.v)tally[o.k]+=1});
+  let total=Object.values(tally).reduce((a,b)=>a+b,0);
+  if(!total){tally.farmhouse=1;total=1}
+  const mix=Object.entries(tally).filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1])
+    .map(([k,v])=>({k,pct:Math.round(v/total*100)}));
+  S.dna.mix=mix; S.dna.primary=mix[0].k; S.dna.scored=true;
+  const st=STYLES[S.dna.primary];
+  $('#dnaOut').innerHTML=`
+    <div class="panel" style="margin-top:18px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:12px">
+        <h3 class="serif" style="font-size:26px">Style DNA v1 — ${st.name}</h3>
+        <span class="tag">Locked</span>
+      </div>
+      <div class="grid3" style="margin-top:20px">
+        <div><div style="font-size:12px;color:var(--muted);margin-bottom:9px">PALETTE</div>
+          <div class="swatches">${st.pal.map(c=>`<i class="sw" style="background:${c};height:34px"></i>`).join('')}</div></div>
+        <div><div style="font-size:12px;color:var(--muted);margin-bottom:9px">MATERIALS</div>
+          <div style="font-size:13.5px;line-height:1.9;color:var(--muted2)">${st.mats.map(m=>`<div>· ${m}</div>`).join('')}</div></div>
+        <div><div style="font-size:12px;color:var(--muted);margin-bottom:9px">MIX</div>
+          ${mix.map(m=>`<div style="margin-bottom:9px"><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px">
+            <span>${STYLES[m.k].name}</span><b style="color:var(--clay2)">${m.pct}%</b></div>
+            <div class="bar"><i style="width:${m.pct}%"></i></div></div>`).join('')}</div>
+      </div>
+      <button class="btn btn-p" style="margin-top:22px" onclick="go('exterior')">Generate exteriors →</button>
+    </div>`;
+  renderNav();
+  bringIntoView($('#dnaOut'));
+}
+
+/* ---------- 3. EXTERIORS ---------- */
+function scExt(){
+  $('#stage').innerHTML=`
+    <div class="stagehead"><h2 class="serif">Exterior concepts</h2>
+      <p>Four elevations built from the brief and the Style DNA. Refine any of them in plain language, then pick the one you're taking forward.</p></div>
+    <div id="extBox"></div>`;
+  if(S.exteriors.length) paintExt();
+  else $('#extBox').innerHTML=`<div class="panel" style="text-align:center;padding:44px">
+      <div style="font-size:15px;margin-bottom:6px">Ready to generate</div>
+      <p style="color:var(--muted2);font-size:14px;margin-bottom:20px">4 elevations · ${STYLES[S.dna.primary].name} · ${S.brief.sqft.toLocaleString()} sf · ${S.brief.stories}-story</p>
+      <button class="btn btn-p" onclick="runExt()">Generate 4 exteriors <span style="opacity:.7">· 1 credit</span></button></div>`;
+}
+function runExt(){
+  if(!spend())return;
+  generate($('#extBox'),[
+    'Loading Style DNA v1 — '+STYLES[S.dna.primary].name,
+    'Constraining massing to '+S.brief.sqft.toLocaleString()+' sf, '+S.brief.stories+'-story',
+    'Applying material set: '+STYLES[S.dna.primary].mats.slice(0,2).join(', '),
+    'Solving roof geometry + fenestration rhythm',
+    'Siting to lot: '+S.brief.lot,
+    'Rendering 4 variants at 2048px'
+  ],2600,()=>{
+    const mixKeys=S.dna.mix.map(m=>m.k);
+    S.exteriors=[0,1,2,3].map(i=>({
+      id:i, k: mixKeys[i%mixKeys.length], seed:i*13+5,
+      name:['Primary massing','Wider gable','Glass-forward','Low-slung'][i],
+      note:['Closest to your Style DNA','Broader front gable, deeper porch','More south glazing, slimmer trim','Reduced pitch, horizontal emphasis'][i]
+    }));
+    paintExt();
+  });
+}
+function paintExt(){
+  if(!$('#extBox'))return;
+  $('#extBox').innerHTML=`
+    <div class="grid2" id="extGrid">
+      ${S.exteriors.map(e=>`<div class="tile ${S.exteriorPick===e.id?'sel':''}" data-id="${e.id}">
+        ${S.exteriorPick===e.id?'<span class="pill">Selected</span>':''}
+        ${elevationSVG(e.k,e.seed,520,290)}
+        <div class="tilebody">
+          <div style="display:flex;justify-content:space-between;align-items:baseline">
+            <h4>${e.name}</h4><span class="tag">${STYLES[e.k].name}</span></div>
+          <div class="meta">${e.note}</div>
+          <div class="swatches" style="margin-top:10px">${STYLES[e.k].pal.map(c=>`<i class="sw" style="background:${c}"></i>`).join('')}</div>
+          <div style="display:flex;gap:8px;margin-top:13px">
+            <button class="btn btn-o btn-sm refine" style="flex:1;justify-content:center">Refine</button>
+            <button class="btn btn-p btn-sm choose" style="flex:1;justify-content:center">Select</button>
+          </div>
+        </div></div>`).join('')}
+    </div>
+    <div class="panel" style="margin-top:18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+      <input class="inp" id="refPrompt" style="flex:1;min-width:260px" placeholder="Refine in plain language — 'steeper gable, drop the shutters, more glass on the south face'">
+      <button class="btn btn-o" onclick="runExt()">Regenerate all · 1 credit</button>
+    </div>
+    ${S.exteriorPick!==null?`<div class="banner" style="margin-top:18px"><span>✓</span>
+      <div>Exterior locked. The material palette from this elevation now carries into every interior render.</div>
+      <button class="btn btn-p btn-sm" style="margin-left:auto" onclick="go('plan')">Go to floor plans →</button></div>`:''}`;
+  $('#extGrid').onclick=e=>{
+    const tile=e.target.closest('.tile'); if(!tile)return;
+    if(e.target.closest('.choose')){ S.exteriorPick=+tile.dataset.id; paintExt(); renderNav(); }
+    if(e.target.closest('.refine')){
+      if(!spend())return;
+      const box=el('<div></div>'); tile.replaceWith(box);
+      const ex=S.exteriors.find(x=>x.id==+tile.dataset.id);
+      generate(box,['Reading refinement prompt','Preserving Style DNA constraints','Re-solving roof + massing','Rendering variant'],1500,()=>{
+        ex.seed+=97; ex.note='Refined · '+($('#refPrompt')?.value||'steeper pitch, deeper porch'); paintExt();
+      });
+    }
+  };
+}
+
+/* ---------- 4. FLOOR PLANS ---------- */
+function scPlan(){
+  $('#stage').innerHTML=`
+    <div class="stagehead"><h2 class="serif">Floor plans</h2>
+      <p>Plans sized to your target square footage with real residential adjacencies. Compare them, then lock one — locking is what turns this from a picture generator into a house generator.</p></div>
+    <div id="planBox"></div>`;
+  if(S.plans.length) paintPlans(); else
+  $('#planBox').innerHTML=`<div class="panel" style="text-align:center;padding:44px">
+      <div style="font-size:15px;margin-bottom:6px">Ready to generate</div>
+      <p style="color:var(--muted2);font-size:14px;margin-bottom:20px">${S.brief.beds} bed · ${S.brief.baths} bath · ${S.brief.sqft.toLocaleString()} sf target · must-haves: ${S.brief.wants.slice(0,3).join(', ')||'none'}</p>
+      <button class="btn btn-p" onclick="runPlans()">Generate floor plans <span style="opacity:.7">· 1 credit</span></button></div>`;
+}
+function runPlans(){
+  if(!spend())return;
+  generate($('#planBox'),[
+    'Target: '+S.brief.sqft.toLocaleString()+' sf · '+S.brief.beds+' bed · '+S.brief.baths+' bath',
+    'Applying adjacency rules — garage→mud→pantry→kitchen',
+    'Zoning primary suite away from secondary bedrooms',
+    'Stacking plumbing walls',
+    'Honoring must-haves: '+(S.brief.wants.join(', ')||'—'),
+    'Scoring circulation efficiency'
+  ],2800,()=>{ S.plans=PLAN_DEFS.map(p=>({...p})); paintPlans(); });
+}
+function paintPlans(){
+  if(!$('#planBox'))return;
+  const target=S.brief.sqft;
+  $('#planBox').innerHTML=`
+    <div class="grid2" id="planGrid">
+      ${S.plans.map(p=>{
+        const delta=p.heated-target, fit=Math.max(0,100-Math.abs(delta)/target*160);
+        return `<div class="tile ${S.locked===p.key?'sel':''}" data-k="${p.key}" style="cursor:default">
+          ${S.locked===p.key?'<span class="pill">Locked</span>':''}
+          ${planSVG(p)}
+          <div class="tilebody">
+            <div style="display:flex;justify-content:space-between;align-items:baseline">
+              <h4>${p.name}</h4><span class="tag">${p.heated.toLocaleString()} sf</span></div>
+            <div class="meta">${p.note}</div>
+            <div style="display:flex;gap:6px;margin:11px 0;flex-wrap:wrap">${p.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+            <div class="kv"><span>Beds / baths</span><b>${p.beds} / ${p.baths}</b></div>
+            <div class="kv"><span>Footprint</span><b>${ftIn(p.W)} × ${ftIn(p.D)}</b></div>
+            <div class="kv"><span>Roof pitch / plate</span><b>${p.pitch} · ${p.plate}</b></div>
+            <div class="kv"><span>Δ to target</span><b style="color:${Math.abs(delta)<250?'#9DBBA0':'var(--clay2)'}">${delta>0?'+':''}${delta} sf</b></div>
+            <div class="kv"><span>Circulation score</span><b>${p.flow}/100</b></div>
+            <div style="margin:12px 0 4px"><div style="font-size:11.5px;color:var(--muted);margin-bottom:5px">Brief fit ${Math.round(fit)}%</div>
+              <div class="bar ${fit>70?'g':''}"><i style="width:${fit}%"></i></div></div>
+            <button class="btn ${S.locked===p.key?'btn-o':'btn-p'} btn-sm lockbtn" style="width:100%;justify-content:center;margin-top:12px">
+              ${S.locked===p.key?'Plan locked ✓':'Lock this plan'}</button>
+          </div></div>`}).join('')}
+    </div>
+    ${S.locked?`<div class="banner" style="margin-top:18px"><span>◆</span>
+      <div><b>Plan locked.</b> ${S.rooms.length} rooms are now structured data — dimensions, adjacency, and sightlines. Every render from here is conditioned on them.</div>
+      <button class="btn btn-p btn-sm" style="margin-left:auto" onclick="go('house')">Generate the house →</button></div>`:''}`;
+  $('#planGrid').onclick=e=>{
+    if(!e.target.closest('.lockbtn'))return;
+    const k=e.target.closest('.tile').dataset.k;
+    lockPlan(k);
+  };
+}
+const RENDERABLE=r=>['live','kit','bed','bath'].includes(r.k)||/FOYER|MUDROOM|LAUNDRY/.test(r.t);
+function lockPlan(k){
+  S.locked=k;
+  const def=PLAN_DEFS.find(p=>p.key===k);
+  S.rooms=def.rooms.filter(RENDERABLE).map(r=>({
+    name:r.t, k:r.k, w:r.w, h:r.h, sf:r.w*r.h, ready:false,
+    seed:Math.floor(Math.random()*900)
+  }));
+  S.activeRoom=null; S.upgrades={};
+  paintPlans(); renderNav();
+}
+
+/* ---------- 5. THE HOUSE ---------- */
+function scHouse(){
+  const def=PLAN_DEFS.find(p=>p.key===S.locked);
+  const ready=S.rooms.filter(r=>r.ready);
+  $('#stage').innerHTML=`
+    <div class="stagehead"><h2 class="serif">The house</h2>
+      <p>${def.name} is locked. Click any room on the plan, or generate all ${S.rooms.length} at once. Every render inherits the same palette, ceiling height, and trim profile.</p></div>
+    <div class="banner ${ready.length?'':'c'}"><span>${ready.length?'✓':'◆'}</span>
+      <div><b>${ready.length} of ${S.rooms.length}</b> rooms generated · Style DNA v1 · ${STYLES[S.dna.primary].name} · single material palette house-wide</div>
+      ${ready.length<S.rooms.length?`<button class="btn btn-p btn-sm" style="margin-left:auto" onclick="genAll()">Generate entire house · ${Math.ceil(S.rooms.length/4)} credits</button>`:
+        `<button class="btn btn-p btn-sm" style="margin-left:auto" onclick="go('sel')">Build selections schedule →</button>`}</div>
+    <div style="display:grid;grid-template-columns:1.35fr 1fr;gap:22px;align-items:start" class="hgrid">
+      <div class="panel" style="padding:14px">
+        <div id="planLive"></div>
+        <div style="display:flex;gap:14px;margin-top:12px;font-size:11.5px;color:var(--muted);flex-wrap:wrap">
+          <span><i style="display:inline-block;width:10px;height:10px;background:rgba(89,107,91,.5);border-radius:2px"></i> generated</span>
+          <span><i style="display:inline-block;width:10px;height:10px;background:rgba(194,99,47,.5);border-radius:2px"></i> selected</span>
+          <span>click a room to open it</span>
+        </div>
+      </div>
+      <div>
+        <div class="panel" style="margin-bottom:18px;max-height:340px;overflow:auto">
+          <div style="font-size:12px;color:var(--muted);margin-bottom:10px">ROOMS</div>
+          <div id="roomList"></div>
+        </div>
+        <div id="roomDetail"></div>
+      </div>
+    </div>`;
+  paintHouse();
+}
+function paintHouse(){
+  const def=PLAN_DEFS.find(p=>p.key===S.locked);
+  const ready=S.rooms.filter(r=>r.ready).map(r=>r.name);
+  $('#planLive').innerHTML=planSVG(def,{hot:true,ready,active:S.activeRoom});
+  $('#planLive').onclick=e=>{
+    const h=e.target.closest('.room-hot'); if(!h)return;
+    const nm=h.dataset.room;
+    if(S.rooms.find(r=>r.name===nm)) openRoom(nm);
+  };
+  $('#roomList').innerHTML=S.rooms.map(r=>`
+    <button class="roomrow ${S.activeRoom===r.name?'on':''}" data-r="${r.name}">
+      <span style="color:var(--muted);font-size:12px;width:34px">${r.sf}sf</span>${r.name}
+      <span class="rstat ${r.ready?'rdy':''}">${r.ready?'Ready':'—'}</span></button>`).join('');
+  $('#roomList').onclick=e=>{const b=e.target.closest('.roomrow'); if(b)openRoom(b.dataset.r)};
+  paintRoomDetail();
+}
+function openRoom(name){ S.activeRoom=name; paintHouse(); bringIntoView($('#roomDetail')); }
+
+function paintRoomDetail(){
+  const box=$('#roomDetail'); if(!box)return;
+  const r=S.rooms.find(x=>x.name===S.activeRoom);
+  if(!r){box.innerHTML=`<div class="panel" style="color:var(--muted2);font-size:14px">Select a room from the plan or the list.</div>`;return}
+  const st=STYLES[S.dna.primary];
+  if(!r.ready){
+    box.innerHTML=`<div class="panel">
+      <h3 style="font-size:19px;margin-bottom:4px">${r.name}</h3>
+      <div style="font-size:13px;color:var(--muted);margin-bottom:16px">${r.sf} sf · from locked plan</div>
+      <div id="rgen"><button class="btn btn-p" style="width:100%;justify-content:center" onclick="genRoom('${r.name}')">Generate this room · 1 credit</button></div></div>`;
+    return;
+  }
+  box.innerHTML=`<div class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px">
+      <h3 style="font-size:19px">${r.name}</h3><span class="tag">${ftIn(r.w)} × ${ftIn(r.h)} · ${r.sf} sf</span></div>
+    <div style="font-size:12px;color:var(--muted);margin:14px 0 7px">CONDITIONING GEOMETRY — FROM THE LOCKED PLAN</div>
+    <div style="background:#F7F4EF;border-radius:6px;padding:6px">${roomZoomSVG(S.locked,r.name)}</div>
+
+    <div style="font-size:12px;color:var(--muted);margin:18px 0 7px">PHOTOREAL RENDER</div>
+    <div style="border:1px dashed var(--lineD);border-radius:8px;padding:20px;display:flex;gap:16px;align-items:center">
+      <div style="width:74px;height:56px;border-radius:5px;flex:none;background:linear-gradient(135deg,${st.pal[4]},${st.pal[2]} 55%,${st.pal[1]});opacity:.85"></div>
+      <div style="font-size:12.5px;color:var(--muted2);line-height:1.6">
+        In production this frame holds the diffusion output — the geometry above is fed in as a depth + edge map so the model can only paint inside the real room.
+        <span style="color:var(--clay2)">Not wired in this prototype.</span></div>
+    </div>
+
+    <div style="font-size:12px;color:var(--muted);margin:18px 0 7px">PALETTE — SHARED HOUSE-WIDE</div>
+    <div class="swatches">${st.pal.map(c=>`<i class="sw" style="background:${c};height:22px"></i>`).join('')}</div>
+    <div style="font-size:12px;color:var(--muted);margin:16px 0 8px">SPECIFIED MATERIALS</div>
+    <div style="font-size:13.5px;color:var(--muted2);line-height:1.9">${st.mats.map(m=>`<div>· ${m}</div>`).join('')}</div>
+    <div style="display:flex;gap:8px;margin-top:16px">
+      <button class="btn btn-o btn-sm" style="flex:1;justify-content:center" onclick="reroll('${r.name}')">Variant · 1 credit</button>
+      <button class="btn btn-o btn-sm" style="flex:1;justify-content:center" onclick="paywall('invite')">Send to client</button>
+    </div>
+    <input class="inp" style="margin-top:10px" placeholder="Adjust — 'lighter cabinets, brass instead of black'" onkeydown="if(event.key==='Enter')reroll('${r.name}')">
+  </div>`;
+}
+function genRoom(name){
+  if(!spend())return;
+  const r=S.rooms.find(x=>x.name===name);
+  generate($('#rgen'),[
+    'Loading room geometry: '+r.sf+' sf from locked plan',
+    'Inheriting Style DNA v1 palette',
+    'Checking adjacency + sightlines',
+    'Rendering'
+  ],1600,()=>{ r.ready=true; paintHouse(); });
+}
+function reroll(name){
+  if(!spend())return;
+  const r=S.rooms.find(x=>x.name===name); r.seed+=53; paintHouse();
+}
+function genAll(){
+  const cost=Math.ceil(S.rooms.length/4);
+  if(!spend(cost))return;
+  const pending=S.rooms.filter(r=>!r.ready);
+  const box=$('#roomDetail');
+  generate(box, pending.map(r=>`Rendering ${r.name} · ${r.sf} sf · palette locked`), 400+pending.length*260, ()=>{
+    pending.forEach(r=>r.ready=true); S.activeRoom=pending[0]?.name||S.activeRoom;
+    scHouse(); renderNav();
+  });
+}
+
+/* ---------- 6. SELECTIONS ---------- */
+const SEL_LIB={
+  live:[['Flooring','7" white oak, wire-brushed',14.5,'sf'],['Lighting','Statement fixture + cans',1850,'ls'],['Millwork','Base + case, 5.25"',9.2,'sf']],
+  bed:[['Flooring','7" white oak, wire-brushed',14.5,'sf'],['Closet','Custom shelving system',38,'sf'],['Lighting','Flush mount + cans',740,'ls']],
+  bath:[['Tile','Large-format porcelain, floor + wet wall',22,'sf'],['Plumbing','Fixture package',3400,'ls'],['Vanity','Custom, quartz top',4200,'ls']],
+  util:[['Flooring','Porcelain tile',11,'sf'],['Cabinetry','Utility bank',210,'lf']],
+  hall:[['Flooring','7" white oak, wire-brushed',14.5,'sf'],['Lighting','Cans + sconces',520,'ls']],
+  court:[['Hardscape','Pavers + drainage',26,'sf']]
+};
+const UPG={'7" white oak, wire-brushed':['Rift-sawn white oak, site-finished',+9.5],
+  'Large-format porcelain, floor + wet wall':['Honed marble slab',+41],
+  'Fixture package':['Designer fixture package',+2900],
+  'Custom, quartz top':['Custom, honed marble top',+3100],
+  'Statement fixture + cans':['Imported statement fixture + cans',+2600],
+  'Custom shelving system':['Millwork-grade custom closet',+22]};
+
+function buildSelections(){
+  const rows=[];
+  S.rooms.filter(r=>r.ready).forEach(r=>{
+    (SEL_LIB[r.k]||SEL_LIB.live).forEach(([cat,item,rate,unit])=>{
+      const qty = unit==='sf'? r.sf : unit==='lf'? Math.round(Math.sqrt(r.sf)*4) : 1;
+      const id=r.name+'|'+item;
+      let spec=item, r2=rate;
+      if(S.upgrades[id]&&UPG[item]){ spec=UPG[item][0]; r2=rate+UPG[item][1]; }
+      rows.push({id,room:r.name,cat,spec,base:item,rate:r2,qty,unit,total:Math.round(r2*qty),canUp:!!UPG[item]});
+    });
+  });
+  return rows;
+}
+function scSel(){
+  const rows=buildSelections();
+  const total=rows.reduce((a,b)=>a+b.total,0);
+  const finishBudget=Math.round(S.brief.budget*0.17);
+  const pct=Math.min(140,total/finishBudget*100);
+  $('#stage').innerHTML=`
+    <div class="stagehead"><h2 class="serif">Selections schedule</h2>
+      <p>Pulled straight out of the generated rooms and priced against quantities from the locked plan. Toggle upgrades and watch the number move — in front of the client, in real time.</p></div>
+    <div class="grid3" style="margin-bottom:20px">
+      <div class="panel"><div style="font-size:12px;color:var(--muted)">FINISH ALLOWANCE</div>
+        <div class="serif" style="font-size:32px;margin:6px 0">${money(finishBudget)}</div>
+        <div style="font-size:12.5px;color:var(--muted2)">17% of ${money(S.brief.budget)} build budget</div></div>
+      <div class="panel"><div style="font-size:12px;color:var(--muted)">CURRENT SELECTIONS</div>
+        <div class="serif" style="font-size:32px;margin:6px 0;color:${total>finishBudget?'#E08B52':'#9DBBA0'}">${money(total)}</div>
+        <div class="bar ${total>finishBudget?'r':'g'}" style="margin-top:8px"><i style="width:${Math.min(100,pct)}%"></i></div></div>
+      <div class="panel"><div style="font-size:12px;color:var(--muted)">VARIANCE</div>
+        <div class="serif" style="font-size:32px;margin:6px 0">${total>finishBudget?'+':'−'}${money(Math.abs(total-finishBudget))}</div>
+        <div style="font-size:12.5px;color:var(--muted2)">${rows.length} line items · ${S.rooms.filter(r=>r.ready).length} rooms</div></div>
+    </div>
+    <div class="panel" style="padding:0;overflow:auto">
+      <table class="seltbl">
+        <thead><tr><th>Room</th><th>Category</th><th>Specification</th><th class="num">Qty</th><th class="num">Rate</th><th class="num">Total</th><th></th></tr></thead>
+        <tbody>${rows.map((r,i)=>`<tr>
+          <td style="color:var(--muted2)">${r.room}</td><td>${r.cat}</td>
+          <td>${r.spec}${S.upgrades[r.id]?' <span class="tag" style="color:var(--clay2);border-color:var(--clay)">upgrade</span>':''}</td>
+          <td class="num">${r.qty} ${r.unit}</td>
+          <td class="num">${r.unit==='ls'?money(r.rate):'$'+r.rate.toFixed(2)}</td>
+          <td class="num"><b>${money(r.total)}</b></td>
+          <td class="num">${r.canUp?`<button class="upg ${S.upgrades[r.id]?'on':''}" data-i="${i}">${S.upgrades[r.id]?'downgrade':'upgrade'}</button>`:''}</td>
+        </tr>`).join('')}</tbody>
+      </table>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap">
+      <button class="btn btn-p" onclick="paywall('export')">Export spec sheet (PDF)</button>
+      <button class="btn btn-o" onclick="paywall('export')">Push to Buildertrend</button>
+      <button class="btn btn-o" onclick="go('share')">Client portal →</button>
+    </div>`;
+  document.querySelector('.seltbl').onclick=e=>{
+    const b=e.target.closest('.upg'); if(!b)return;
+    const id=rows[+b.dataset.i].id;
+    S.upgrades[id]=!S.upgrades[id]; scSel();
+  };
+}
+
+/* ---------- 7. CLIENT PORTAL ---------- */
+function scShare(){
+  const ready=S.rooms.filter(r=>r.ready);
+  const approved=Math.floor(ready.length*0.45);
+  const ex=S.exteriors.find(e=>e.id===S.exteriorPick)||S.exteriors[0];
+  $('#stage').innerHTML=`
+    <div class="stagehead"><h2 class="serif">Client portal</h2>
+      <p>What ${S.brief.client.split(' ')[0]} sees. They approve or comment room by room, you see exactly what's still open. Client seats are free on every plan — that's the growth loop.</p></div>
+    <div class="grid2" style="align-items:start">
+      <div class="panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+          <h3 style="font-size:18px">${S.brief.name}</h3><span class="tag">shared with client</span></div>
+        ${ex?elevationSVG(ex.k,ex.seed,520,260):''}
+        <div style="margin-top:14px">
+          <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px">
+            <span style="color:var(--muted2)">Approval progress</span><b>${approved} / ${ready.length} rooms</b></div>
+          <div class="bar g"><i style="width:${ready.length?approved/ready.length*100:0}%"></i></div>
+        </div>
+        <div style="margin-top:20px;border-top:1px solid var(--lineD);padding-top:16px">
+          <div style="font-size:12px;color:var(--muted);margin-bottom:11px">RECENT CLIENT ACTIVITY</div>
+          <div style="font-size:13.5px;color:var(--muted2);line-height:1.85">
+            <div><b style="color:var(--bone)">Elena</b> approved Great Room · 2h ago</div>
+            <div><b style="color:var(--bone)">Elena</b> commented on Kitchen — "island 6" longer?" · 2h ago</div>
+            <div><b style="color:var(--bone)">Marcus</b> approved Primary Suite · yesterday</div>
+            <div><b style="color:var(--bone)">Marcus</b> requested change on Bath 2 — "walk-in, no tub" · yesterday</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;margin-top:20px">
+          <button class="btn btn-p" style="flex:1;justify-content:center" onclick="paywall('invite')">Copy client link</button>
+          <button class="btn btn-o" style="flex:1;justify-content:center" onclick="paywall('export')">Export concept PDF</button>
+        </div>
+      </div>
+      <div>
+        <div class="panel" style="margin-bottom:18px">
+          <div style="font-size:12px;color:var(--muted);margin-bottom:12px">ROOM STATUS</div>
+          ${ready.map((r,i)=>`<div class="roomrow" style="cursor:default">
+            ${r.name}<span class="rstat ${i<approved?'rdy':'gen'}">${i<approved?'Approved':'Awaiting'}</span></div>`).join('')}
+        </div>
+        <div class="panel">
+          <div style="font-size:12px;color:var(--muted);margin-bottom:12px">WHAT HAPPENS NEXT</div>
+          <div style="font-size:13.5px;color:var(--muted2);line-height:1.85">
+            <div>1 — Client approves the concept set</div>
+            <div>2 — Export spec sheet to your estimator</div>
+            <div>3 — Plan geometry hands off to your architect</div>
+            <div>4 — Selections sync into your PM tool</div>
+          </div>
+          <div class="banner c" style="margin:16px 0 0">
+            <div>HomesByAI produces concept-grade output. Stamped construction documents still come from your architect or engineer.</div></div>
+        </div>
+      </div>
+    </div>`;
+}
+
+/* ---------- boot ---------- */
+window.S=S; window.PLAN_DEFS=PLAN_DEFS; window.STYLES=STYLES; // exposed for inspection/testing
+paintSite(); renderNav();
+$('#modal').onclick=e=>{if(e.target.id==='modal')closeModal()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+</script>
+</body>
+</html>
